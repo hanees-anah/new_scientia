@@ -50,7 +50,7 @@ A modern, high-performance web platform for **Scientia Innovation Private Limite
 - **Bangalore Engineering Hub (HQ)**: 113, Regal, Whitefield, Bangalore, Karnataka - 560048, India
 - **Cochin Incubation Center**: Startup Village, Kinfra Hi-Tech Park, Kalamassery, Cochin, Kerala - 683503, India
 - **Registered Corporate Office**: Scientia Innovation Towers, Nilambur, Malappuram, Kerala - 679329, India
-- **Phones**: +91 9663330146 / +91 9447226824 / +91-4931-222277
+- **Phones**: +91 8879624648  / +91 8879624648 / +91-4931-222277
 - **Email**: `mail@scientiaindia.com`
 - **Entity**: Scientia Innovation Private Limited (Incorporated June 2016, ROC Ernakulam)
 

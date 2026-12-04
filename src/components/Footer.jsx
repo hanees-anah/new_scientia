@@ -7,10 +7,10 @@ export default function Footer() {
   return (
     <footer className="bg-slate-50 text-slate-700 pt-16 pb-12 border-t border-slate-200">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         {/* Main Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-slate-200">
-          
+
           {/* Brand Col */}
           <div className="lg:col-span-5 space-y-4 text-left">
             <div className="flex items-center">
@@ -19,9 +19,9 @@ export default function Footer() {
             <p className="text-xs sm:text-sm text-slate-600 max-w-sm leading-relaxed">
               At Scientia, we combine innovation, engineering, and technology to build scalable digital products, high-throughput cloud platforms, and modern enterprise solutions.
             </p>
-            <div className="text-xs text-slate-500 font-mono">
+            {/* <div className="text-xs text-slate-500 font-mono">
               Engineering Hubs: <strong>Bangalore & Cochin, India</strong>
-            </div>
+            </div> */}
           </div>
 
           {/* Products Col */}
@@ -76,12 +76,12 @@ export default function Footer() {
             <a href="mailto:mail@scientiaindia.com" className="block text-slate-800 hover:text-[#00448C] font-medium transition-colors">
               mail@scientiaindia.com
             </a>
-            <a href="tel:+919663330146" className="block text-slate-700 hover:text-[#00448C] transition-colors">
-              +91 9663330146
+            <a href="tel:+918879624648 " className="block text-slate-700 hover:text-[#00448C] transition-colors">
+              +91 8879624648
             </a>
-            <div className="text-[11px] text-slate-500 pt-1">
+            {/* <div className="text-[11px] text-slate-500 pt-1">
               Bangalore: 113, Regal, Whitefield
-            </div>
+            </div> */}
           </div>
 
         </div>

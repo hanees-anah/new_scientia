@@ -12,17 +12,17 @@ export default function ContactPage() {
       {/* Verified Map & Location Showcase */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
         <div className="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200/90 shadow-sm">
-          <div className="text-center max-w-2xl mx-auto mb-10">
+          {/* <div className="text-center max-w-2xl mx-auto mb-10">
             <h3 className="text-2xl font-bold text-brand-charcoal">
               Visiting Our Engineering Hubs
             </h3>
             <p className="text-sm text-brand-muted mt-1">
               We welcome prospective enterprise partners, institutional leaders, and founders at our Bangalore & Cochin facilities.
             </p>
-          </div>
+          </div> */}
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            
+
             {/* Bangalore Card */}
             <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
               <div className="flex items-center justify-between">
@@ -39,7 +39,7 @@ export default function ContactPage() {
                 Strategically located in India's technology capital near major IT corridors.
               </p>
               <div className="pt-2 text-xs text-slate-500">
-                Direct: <a href="tel:+919663330146" className="text-brand-blue font-semibold hover:underline">+91 9663330146</a>
+                Direct: <a href="tel:+918879624648 " className="text-brand-blue font-semibold hover:underline">+91 8879624648 </a>
               </div>
             </div>
 
@@ -59,7 +59,7 @@ export default function ContactPage() {
                 Pioneering innovation ecosystem fostering lean startups and agile incubation.
               </p>
               <div className="pt-2 text-xs text-slate-500">
-                Direct: <a href="tel:+919447226824" className="text-brand-blue font-semibold hover:underline">+91 9447226824</a>
+                Direct: <a href="tel:+919447226824" className="text-brand-blue font-semibold hover:underline">+91 8879624648</a>
               </div>
             </div>
 

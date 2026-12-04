@@ -174,7 +174,7 @@ export default function ContactFormSection({ isFullPage = false }) {
   return (
     <section id="contact" className={`py-24 ${isFullPage ? 'pt-32' : 'bg-slate-50/60'} scroll-mt-20`}>
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         {/* Header */}
         <div className="max-w-2xl mx-auto text-center mb-16">
           <span className="text-xs font-bold uppercase tracking-wider text-[#00448C] bg-blue-50 border border-blue-200/80 px-3 py-1 rounded-full">
@@ -190,10 +190,10 @@ export default function ContactFormSection({ isFullPage = false }) {
 
         {/* 2-Column Content */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          
+
           {/* Left Column: Office Contacts */}
           <div className="lg:col-span-5 space-y-6">
-            
+
             {/* Quick Contact Card */}
             <div className="bg-white rounded-3xl p-7 border border-slate-200/80 shadow-sm space-y-5">
               <h3 className="text-base font-bold text-brand-charcoal">
@@ -220,16 +220,16 @@ export default function ContactFormSection({ isFullPage = false }) {
                   <div>
                     <span className="text-slate-400 block font-medium">Phone Support</span>
                     <div className="flex items-center gap-3 text-sm font-semibold text-brand-charcoal">
-                      <a href="tel:+919663330146" className="hover:text-[#00448C]">+91 9663330146</a>
-                      <span>•</span>
-                      <a href="tel:+919447226824" className="hover:text-[#00448C]">+91 9447226824</a>
+                      <a href="tel:+918879624648 " className="hover:text-[#00448C]">+91 8879624648 </a>
+                      {/* <span>•</span> */}
+                      {/* <a href="tel:+919447226824" className="hover:text-[#00448C]">+91 8879624648</a> */}
                     </div>
                   </div>
                 </div>
               </div>
 
               {/* Bangalore Office */}
-              <div className="pt-4 border-t border-slate-100">
+              {/* <div className="pt-4 border-t border-slate-100">
                 <div className="flex items-center gap-2 text-xs font-bold text-brand-charcoal mb-1">
                   <MapPin className="w-3.5 h-3.5 text-[#00448C]" />
                   <span>Bangalore Engineering Hub</span>
@@ -237,16 +237,16 @@ export default function ContactFormSection({ isFullPage = false }) {
                 <p className="text-xs text-slate-500 pl-5 leading-relaxed">
                   113, Regal, Whitefield, Bangalore, Karnataka - 560048
                 </p>
-              </div>
+              </div> */}
 
               {/* Cochin Office */}
               <div className="pt-2 border-t border-slate-100">
                 <div className="flex items-center gap-2 text-xs font-bold text-brand-charcoal mb-1">
                   <MapPin className="w-3.5 h-3.5 text-[#00448C]" />
-                  <span>Cochin Incubation Center</span>
+                  <span>Office Address</span>
                 </div>
                 <p className="text-xs text-slate-500 pl-5 leading-relaxed">
-                  Startup Village, Kinfra Hi-Tech Park, Kalamassery, Cochin, Kerala - 683503
+                  Plot No. 3-4, Krishna Enclave, 2nd Floor, Patrakar Colony Road, Near The Narayan School, Mansarovar, Jaipur, Rajasthan – 302020, India
                 </p>
               </div>
             </div>
@@ -261,7 +261,7 @@ export default function ContactFormSection({ isFullPage = false }) {
           {/* Right Column: Clean Form */}
           <div className="lg:col-span-7">
             <div className="bg-white rounded-3xl p-6 sm:p-8 md:p-10 border border-slate-200/80 shadow-sm">
-              
+
               {submitted ? (
                 <div className="text-center py-10 space-y-4">
                   <div className="w-12 h-12 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto">

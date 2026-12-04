@@ -7,13 +7,13 @@ export const companyData = {
   philosophyDescription: "We believe in lean thinking, user empathy, and continuous agile evolution to transform ambitious ideas into market-fitting products.",
   vision: "Bringing technology to people by removing hurdles in technology adoption.",
   establishedYear: 2016,
-  
+
   contact: {
     email: "mail@scientiaindia.com",
     supportEmail: "support@scientiaindia.com",
     phones: [
-      { label: "Bangalore Office", number: "+91 9663330146" },
-      { label: "Cochin Office", number: "+91 9447226824" }
+      { label: "Bangalore Office", number: "+91 8879624648 " },
+      { label: "Cochin Office", number: "+91 8879624648" }
     ],
     hours: "Monday – Saturday: 9:00 AM – 6:30 PM IST"
   },
@@ -23,13 +23,13 @@ export const companyData = {
       city: "Bangalore",
       role: "Engineering & Innovation Hub",
       address: "113, Regal, Whitefield, Bangalore, Karnataka - 560048",
-      phone: "+91 9663330146"
+      phone: "+91 8879624648 "
     },
     {
       city: "Cochin",
       role: "Incubation Center",
       address: "Startup Village, Kinfra Hi-Tech Park, Kalamassery, Cochin, Kerala - 683503",
-      phone: "+91 9447226824"
+      phone: "+91 8879624648"
     }
   ],
 

@@ -55,8 +55,8 @@ export default function HomePage() {
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-slate-200/90 shadow-xs text-xs font-semibold text-slate-700 animate-fade-in hover:border-[#00448C]/40 transition-colors">
                 <span className="w-2 h-2 rounded-full bg-[#00448C] animate-pulse" />
                 <span className="text-[#00448C] font-bold">Scientia Innovation</span>
-                <span className="text-slate-300">•</span>
-                <span className="text-slate-600">Dual R&D Centers: Bangalore & Cochin</span>
+                {/* <span className="text-slate-300">•</span>
+                <span className="text-slate-600">Dual R&D Centers: Bangalore & Cochin</span> */}
               </div>
 
               {/* Headline */}
@@ -263,10 +263,10 @@ export default function HomePage() {
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                   <span>Enterprise Security & Cloud Rigor</span>
                 </div>
-                <div className="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+                {/* <div className="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200/70">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                   <span>Dual Hubs: Bangalore & Cochin</span>
-                </div>
+                </div> */}
                 <div className="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200/70">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                   <span>User Adoption First Focus</span>
@@ -275,7 +275,7 @@ export default function HomePage() {
             </div>
 
             {/* Right: Leadership & Credibility Card */}
-            <div className="lg:col-span-5 bg-slate-50/80 rounded-3xl p-7 sm:p-8 border border-slate-200/90 space-y-6 shadow-sm text-left">
+            {/* <div className="lg:col-span-5 bg-slate-50/80 rounded-3xl p-7 sm:p-8 border border-slate-200/90 space-y-6 shadow-sm text-left">
               <div className="flex items-center justify-between pb-3 border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-400">
                 <span>Executive Leadership</span>
                 <span className="text-brand-blue font-mono">20+ Yrs Exp</span>
@@ -298,7 +298,7 @@ export default function HomePage() {
                 <span>Incorporated: June 2016</span>
                 <span className="text-emerald-700 font-bold">ROC Ernakulam</span>
               </div>
-            </div>
+            </div> */}
 
           </div>
 

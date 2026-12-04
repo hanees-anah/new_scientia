@@ -131,7 +131,7 @@ export default function AboutPage() {
       </section>
 
       {/* Leadership Section */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
+      {/* <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
         <div className="text-center max-w-3xl mx-auto mb-12">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-lavender text-brand-blue text-xs font-bold mb-3">
             <Users className="w-3.5 h-3.5" />
@@ -180,7 +180,7 @@ export default function AboutPage() {
             </div>
           ))}
         </div>
-      </section>
+      </section> */}
 
       {/* Evolution Milestones */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">

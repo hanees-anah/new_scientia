@@ -183,14 +183,15 @@ export default function HeroInquiryForm() {
 
   return (
     <div className="bg-white/95 backdrop-blur-md rounded-3xl p-5 sm:p-7 border border-slate-200/90 shadow-2xl relative text-left">
-      
+
       {/* Top Header */}
       <div className="pb-4 border-b border-slate-100 mb-4">
         <h3 className="text-xl font-extrabold text-brand-charcoal tracking-tight">
           Start Your Project Inquiry
         </h3>
         <p className="text-xs text-slate-500 mt-0.5">
-          Speak directly with our senior technology team in Bangalore & Cochin.
+          {/* Speak directly with our senior technology team in Bangalore & Cochin. */}
+          Speak directly with our senior technology team.
         </p>
       </div>
 
@@ -222,7 +223,7 @@ export default function HeroInquiryForm() {
         </div>
       ) : (
         <form onSubmit={handleSubmit} noValidate className="space-y-3.5">
-          
+
           {/* Name & Email Row */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
@@ -411,9 +412,9 @@ export default function HeroInquiryForm() {
               <Sparkles className="w-3.5 h-3.5 text-[#F0A400]" />
               <span>24h Response SLA</span>
             </span>
-            <a href="tel:+919663330146" className="text-slate-600 hover:text-[#00448C] font-semibold flex items-center gap-1">
+            <a href="tel:+918879624648 " className="text-slate-600 hover:text-[#00448C] font-semibold flex items-center gap-1">
               <Phone className="w-3 h-3" />
-              <span>+91 9663330146</span>
+              <span>+91 8879624648 </span>
             </a>
           </div>
 
