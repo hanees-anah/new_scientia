@@ -1,16 +1,16 @@
 import React from 'react';
-import { 
-  ArrowRight, 
-  Layers, 
-  Code2, 
-  Sparkles, 
-  Cpu, 
-  CheckCircle2, 
-  ShieldCheck, 
-  TrendingUp, 
-  Building2, 
-  MapPin, 
-  Users, 
+import {
+  ArrowRight,
+  Layers,
+  Code2,
+  Sparkles,
+  Cpu,
+  CheckCircle2,
+  ShieldCheck,
+  TrendingUp,
+  Building2,
+  MapPin,
+  Users,
   Zap,
   Award,
   GraduationCap,
@@ -35,22 +35,22 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-brand-bg text-brand-charcoal selection:bg-brand-blue selection:text-white">
-      
+
       {/* 1. HERO SECTION WITH INQUIRY FORM AT THE START */}
       <section className="relative pt-32 sm:pt-36 pb-20 overflow-hidden bg-brand-bg bg-grid-slate">
-        
+
         {/* Ambient Gradient Lighting */}
         <div className="absolute top-1/4 left-1/3 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[350px] bg-gradient-to-tr from-[#00448C]/10 via-[#F0A400]/10 to-transparent rounded-full blur-3xl pointer-events-none" />
         <div className="absolute top-16 right-10 w-72 h-72 bg-[#00448C]/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          
+
           {/* Split Grid: Left Content, Right Inquiry Form */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            
+
             {/* Left Column: Value Proposition & Brand Proof */}
             <div className="lg:col-span-7 space-y-6 text-left">
-              
+
               {/* Top Pill Badge */}
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-slate-200/90 shadow-xs text-xs font-semibold text-slate-700 animate-fade-in hover:border-[#00448C]/40 transition-colors">
                 <span className="w-2 h-2 rounded-full bg-[#00448C] animate-pulse" />
@@ -81,7 +81,7 @@ export default function HomePage() {
               {/* 2 Flagship Product Badges in Hero */}
               <div className="pt-1 flex flex-wrap items-center gap-3">
                 <a
-                  href="https://parenteye.org"
+                  href="https://parenteye.in"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-blue-50 border border-blue-200/80 hover:bg-blue-100 transition-colors group"
@@ -142,7 +142,7 @@ export default function HomePage() {
 
           </div>
 
-   
+
 
           {/* Minimalist Stats Strip */}
           <div className="mt-14 pt-8 border-t border-slate-200/80 max-w-4xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6">
@@ -169,7 +169,7 @@ export default function HomePage() {
       {/* 3. CORE CAPABILITIES & SERVICES */}
       <section id="services" className="py-24 bg-brand-bg relative scroll-mt-20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          
+
           <div className="max-w-3xl mx-auto text-center mb-16">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 text-[#00448C] border border-blue-200/80 text-xs font-bold mb-3">
               <Layers className="w-3.5 h-3.5 text-[#F0A400]" />
@@ -225,109 +225,109 @@ export default function HomePage() {
 
 
       {/* 4. ABOUT SCIENTIA & CORE PHILOSOPHY */}
-      
-<section id="about" className="py-24 bg-white border-y border-slate-100 relative scroll-mt-20">
-  <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
 
-      {/* Left Content */}
-      <div className="lg:col-span-7 space-y-6 text-left">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 text-[#00448C] border border-blue-200/80 text-xs font-bold">
-          <Sparkles className="w-3.5 h-3.5 text-[#F0A400]" />
-          <span>Our Philosophy (*DUMMY SECTION*)</span>
-        </div>
+      <section id="about" className="py-24 bg-white border-y border-slate-100 relative scroll-mt-20">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
 
-        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-brand-charcoal tracking-tight leading-tight">
-          "Great Products Start With Great Ideas."
-        </h2>
-
-        <blockquote className="p-4 rounded-2xl bg-blue-50/60 border-l-4 border-[#00448C] text-slate-800 font-medium text-sm sm:text-base italic leading-relaxed">
-          "We believe meaningful technology is created by understanding people, solving real problems, and continuously improving every experience."
-        </blockquote>
-
-        <p className="text-brand-muted text-sm sm:text-base leading-relaxed">
-          Founded in 2018, NovaEdge Technologies is a fictional software development company focused on creating modern digital experiences. Our imaginary team brings together creative thinkers, designers, and technology enthusiasts.
-        </p>
-
-        <p className="text-brand-muted text-sm sm:text-base leading-relaxed">
-          We believe in keeping things simple, embracing innovation, and building scalable digital solutions that help businesses move forward with confidence.
-        </p>
-
-        {/* 4 Value Pills */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs font-semibold text-slate-700">
-          <div className="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200/70">
-            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-            <span>Agile Product Development</span>
-          </div>
-          <div className="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200/70">
-            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-            <span>Modern Technology Solutions</span>
-          </div>
-          <div className="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200/70">
-            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-            <span>Distributed Global Team</span>
-          </div>
-          <div className="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200/70">
-            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-            <span>Customer-Centric Approach</span>
-          </div>
-        </div>
-      </div>
-
-      {/* Right: Leadership & Credibility Card */}
-      <div className="lg:col-span-5 bg-slate-50/80 rounded-3xl p-7 sm:p-8 border border-slate-200/90 space-y-6 shadow-sm text-left">
-        <div className="flex items-center justify-between pb-3 border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-400">
-          <span>Executive Leadership</span>
-          <span className="text-brand-blue font-mono">15+ Yrs Exp</span>
-        </div>
-
-        {[
-          {
-            initials: "AM",
-            name: "Alex Morgan",
-            role: "Chief Executive Officer",
-            bio: "Passionate about business innovation, strategic growth, and building technology-driven organizations."
-          },
-          {
-            initials: "SK",
-            name: "Sarah Kim",
-            role: "Chief Technology Officer",
-            bio: "Focused on modern software architecture, emerging technologies, and delivering scalable digital solutions."
-          },
-          {
-            initials: "RJ",
-            name: "Ryan Johnson",
-            role: "Head of Product",
-            bio: "Dedicated to product strategy, user experience, and transforming creative ideas into meaningful products."
-          }
-        ].map((leader, idx) => (
-          <div key={idx} className="flex items-start gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-brand-navy text-white font-bold font-mono text-sm flex items-center justify-center shrink-0 shadow-sm">
-              {leader.initials}
-            </div>
-            <div>
-              <div className="text-base font-bold text-brand-charcoal">
-                {leader.name}
+            {/* Left Content */}
+            <div className="lg:col-span-7 space-y-6 text-left">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 text-[#00448C] border border-blue-200/80 text-xs font-bold">
+                <Sparkles className="w-3.5 h-3.5 text-[#F0A400]" />
+                <span>Our Philosophy (*DUMMY SECTION*)</span>
               </div>
-              <div className="text-xs font-semibold text-brand-blue mb-1">
-                {leader.role}
-              </div>
-              <div className="text-xs text-slate-500 leading-relaxed">
-                {leader.bio}
+
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-brand-charcoal tracking-tight leading-tight">
+                "Great Products Start With Great Ideas."
+              </h2>
+
+              <blockquote className="p-4 rounded-2xl bg-blue-50/60 border-l-4 border-[#00448C] text-slate-800 font-medium text-sm sm:text-base italic leading-relaxed">
+                "We believe meaningful technology is created by understanding people, solving real problems, and continuously improving every experience."
+              </blockquote>
+
+              <p className="text-brand-muted text-sm sm:text-base leading-relaxed">
+                Founded in 2018, NovaEdge Technologies is a fictional software development company focused on creating modern digital experiences. Our imaginary team brings together creative thinkers, designers, and technology enthusiasts.
+              </p>
+
+              <p className="text-brand-muted text-sm sm:text-base leading-relaxed">
+                We believe in keeping things simple, embracing innovation, and building scalable digital solutions that help businesses move forward with confidence.
+              </p>
+
+              {/* 4 Value Pills */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs font-semibold text-slate-700">
+                <div className="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <span>Agile Product Development</span>
+                </div>
+                <div className="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <span>Modern Technology Solutions</span>
+                </div>
+                <div className="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <span>Distributed Global Team</span>
+                </div>
+                <div className="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <span>Customer-Centric Approach</span>
+                </div>
               </div>
             </div>
+
+            {/* Right: Leadership & Credibility Card */}
+            <div className="lg:col-span-5 bg-slate-50/80 rounded-3xl p-7 sm:p-8 border border-slate-200/90 space-y-6 shadow-sm text-left">
+              <div className="flex items-center justify-between pb-3 border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-400">
+                <span>Executive Leadership</span>
+                <span className="text-brand-blue font-mono">15+ Yrs Exp</span>
+              </div>
+
+              {[
+                {
+                  initials: "AM",
+                  name: "Alex Morgan",
+                  role: "Chief Executive Officer",
+                  bio: "Passionate about business innovation, strategic growth, and building technology-driven organizations."
+                },
+                {
+                  initials: "SK",
+                  name: "Sarah Kim",
+                  role: "Chief Technology Officer",
+                  bio: "Focused on modern software architecture, emerging technologies, and delivering scalable digital solutions."
+                },
+                {
+                  initials: "RJ",
+                  name: "Ryan Johnson",
+                  role: "Head of Product",
+                  bio: "Dedicated to product strategy, user experience, and transforming creative ideas into meaningful products."
+                }
+              ].map((leader, idx) => (
+                <div key={idx} className="flex items-start gap-4">
+                  <div className="w-12 h-12 rounded-2xl bg-brand-navy text-white font-bold font-mono text-sm flex items-center justify-center shrink-0 shadow-sm">
+                    {leader.initials}
+                  </div>
+                  <div>
+                    <div className="text-base font-bold text-brand-charcoal">
+                      {leader.name}
+                    </div>
+                    <div className="text-xs font-semibold text-brand-blue mb-1">
+                      {leader.role}
+                    </div>
+                    <div className="text-xs text-slate-500 leading-relaxed">
+                      {leader.bio}
+                    </div>
+                  </div>
+                </div>
+              ))}
+
+              <div className="pt-4 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500 font-mono">
+                <span>Established: March 2018</span>
+                <span className="text-emerald-700 font-bold">Demo Company</span>
+              </div>
+            </div>
+
           </div>
-        ))}
-
-        <div className="pt-4 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500 font-mono">
-          <span>Established: March 2018</span>
-          <span className="text-emerald-700 font-bold">Demo Company</span>
         </div>
-      </div>
-
-    </div>
-  </div>
-</section>
+      </section>
 
       {/* <section id="about" className="py-24 bg-white border-y border-slate-100 relative scroll-mt-20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">

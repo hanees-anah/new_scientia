@@ -63,7 +63,7 @@ export const companyData = {
       category: "Education Technology (EdTech)",
       tagline: "Smart School Management & Real-Time Parent Communication",
       description: "ParentEye bridges the gap between schools, teachers, parents, and students. A unified cloud ERP and mobile app featuring automated attendance alerts, digital homework diaries, online fee collection, and real-time GPS school bus tracking.",
-      url: "https://parenteye.org",
+      url: "https://parenteye.in",
       badge: "EdTech Platform",
       accent: "#526BFF",
       features: [

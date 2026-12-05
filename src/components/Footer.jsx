@@ -32,7 +32,7 @@ export default function Footer() {
             <ul className="space-y-2 text-xs">
               <li>
                 <a
-                  href="https://parenteye.org"
+                  href="https://parenteye.in"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-slate-600 hover:text-[#00448C] transition-colors flex items-center gap-1.5"

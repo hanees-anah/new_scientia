@@ -12,7 +12,7 @@ Static HTML and PHP web platform for **Scientia Innovation Private Limited** (`s
 - `index.html` — Homepage (Hero with live Inquiry Form, ParentEye & Shree Khata showcase, Engineering Services, About & Executive Leadership, Contact section)
 - `about.html` — Company overview, ethos, leadership profiles, timeline, and Bangalore/Cochin offices
 - `services.html` — Core software engineering capabilities and contact section
-- `products.html` — Detailed showcase of **ParentEye** (`https://parenteye.org`) and **Shree Khata** (`https://shreekhata.in/`)
+- `products.html` — Detailed showcase of **ParentEye** (`https://parenteye.in`) and **Shree Khata** (`https://shreekhata.in/`)
 - `work.html` — Deployed platforms and impact showcase
 - `contact.html` — Direct contact form and Bangalore/Cochin facility details
 - `submit-inquiry.php` — PHP 5.6+/7/8 server-side validation, protected inquiry logging (`inquiries/inquiries.jsonl`), and email dispatch (`mail@scientiaindia.com`) supporting both AJAX JSON responses and direct HTML POST submissions
