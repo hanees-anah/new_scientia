@@ -1,31 +1,1664 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Scientia India — Engineering Digital Experiences. Building Tomorrow's Technology.</title>
-    <meta name="description" content="Scientia is a modern technology and product engineering company. We combine innovation, agile engineering, and lean product development to build transformative digital products." />
-    <meta name="keywords" content="Scientia India, Product Engineering, Software Development, ParentEye, Kemedy, CampXEye, Digital Transformation, IoT, Bangalore, Cochin" />
-    <meta name="theme-color" content="#00448C" />
 
-    <!-- Open Graph / Meta -->
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Scientia India — Engineering Digital Experiences" />
-    <meta property="og:description" content="At Scientia, we combine innovation, engineering, and technology to transform ambitious ideas into scalable digital products." />
-    <meta property="og:url" content="https://scientiaindia.com" />
-    <meta property="og:image" content="/images/logo.png" />
-    
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" href="/images/icon.png" />
-    <link rel="apple-touch-icon" href="/images/icon.png" />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scientia India — Engineering Digital Experiences. Building Tomorrow's Technology.</title>
+  <meta name="description"
+    content="Scientia is a modern technology and product engineering company. We combine innovation, agile engineering, and lean product development to build transformative digital products." />
+  <meta name="keywords"
+    content="Scientia India, Product Engineering, Software Development, ParentEye, Shree Khata, Digital Transformation, IoT, Bangalore, Cochin" />
+  <meta name="theme-color" content="#00448C" />
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  </head>
-  <body class="bg-brand-bg text-brand-charcoal font-sans antialiased selection:bg-brand-blue selection:text-white">
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+  <!-- Open Graph / Meta -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Scientia India — Engineering Digital Experiences" />
+  <meta property="og:description"
+    content="At Scientia, we combine innovation, engineering, and technology to transform ambitious ideas into scalable digital products." />
+  <meta property="og:url" content="https://scientiaindia.com" />
+  <meta property="og:image" content="images/logo.png" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="images/icon.png" />
+  <link rel="apple-touch-icon" href="images/icon.png" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+
+  <!-- Compiled Design System Stylesheet -->
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+
+<body class="bg-brand-bg text-brand-charcoal font-sans antialiased selection:bg-[#00448C] selection:text-white">
+  <div class="flex flex-col min-h-screen bg-brand-bg text-brand-charcoal selection:bg-brand-blue selection:text-white">
+
+    <!-- NAVBAR -->
+    <header id="site-navbar"
+      class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white/70 backdrop-blur-sm border-b border-slate-100 py-3.5 sm:py-4">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between">
+          <!-- Logo -->
+          <a href="index.html" class="flex items-center gap-2 group focus:outline-none">
+            <div class="flex items-center">
+              <img src="images/logo.png" alt="Scientia"
+                class="h-9 sm:h-10 md:h-11 w-auto object-contain transition-transform duration-200" loading="eager" />
+            </div>
+          </a>
+
+          <!-- Desktop Nav -->
+          <nav class="hidden md:flex items-center space-x-7">
+            <a href="index.html#products"
+              class="text-sm font-medium text-slate-600 hover:text-[#00448C] transition-colors">Products</a>
+            <a href="index.html#services"
+              class="text-sm font-medium text-slate-600 hover:text-[#00448C] transition-colors">Services</a>
+            <a href="index.html#about"
+              class="text-sm font-medium text-slate-600 hover:text-[#00448C] transition-colors">About</a>
+            <a href="index.html#contact"
+              class="text-sm font-medium text-slate-600 hover:text-[#00448C] transition-colors">Contact</a>
+          </nav>
+
+          <!-- Right CTA -->
+          <div class="hidden md:flex items-center">
+            <a href="index.html#contact"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#00448C] hover:bg-[#003570] text-white text-xs font-semibold transition-all shadow-sm hover:shadow-[0_4px_20px_-2px_rgba(0,68,140,0.35)]">
+              <span>Get in Touch</span>
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+
+          <!-- Mobile Menu Button -->
+          <button type="button" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-menu"
+            class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100" aria-label="Toggle menu">
+            <svg id="mobile-menu-icon-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 5h16" />
+              <path d="M4 12h16" />
+              <path d="M4 19h16" />
+            </svg>
+            <svg id="mobile-menu-icon-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Drawer -->
+      <div id="mobile-menu"
+        class="hidden md:hidden border-t border-slate-100 bg-white/95 backdrop-blur-xl px-6 py-5 space-y-3 shadow-lg animate-fade-in">
+        <a href="index.html#products"
+          class="mobile-nav-link block py-2 text-sm font-semibold text-slate-700 hover:text-[#00448C]">Products</a>
+        <a href="index.html#services"
+          class="mobile-nav-link block py-2 text-sm font-semibold text-slate-700 hover:text-[#00448C]">Services</a>
+        <a href="index.html#about"
+          class="mobile-nav-link block py-2 text-sm font-semibold text-slate-700 hover:text-[#00448C]">About</a>
+        <a href="index.html#contact"
+          class="mobile-nav-link block py-2 text-sm font-semibold text-slate-700 hover:text-[#00448C]">Contact</a>
+        <div class="pt-2">
+          <a href="index.html#contact"
+            class="mobile-nav-link w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#00448C] text-white text-xs font-semibold shadow-sm">
+            <span>Get in Touch</span>
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-grow">
+      <div class="min-h-screen bg-brand-bg text-brand-charcoal selection:bg-brand-blue selection:text-white">
+
+        <!-- 1. HERO SECTION WITH INQUIRY FORM AT THE START -->
+        <section class="relative pt-32 sm:pt-36 pb-20 overflow-hidden bg-brand-bg bg-grid-slate">
+
+          <!-- Ambient Gradient Lighting -->
+          <div
+            class="absolute top-1/4 left-1/3 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[350px] bg-gradient-to-tr from-[#00448C]/10 via-[#F0A400]/10 to-transparent rounded-full blur-3xl pointer-events-none">
+          </div>
+          <div class="absolute top-16 right-10 w-72 h-72 bg-[#00448C]/10 rounded-full blur-3xl pointer-events-none">
+          </div>
+
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+            <!-- Split Grid: Left Content, Right Inquiry Form -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+              <!-- Left Column: Value Proposition & Brand Proof -->
+              <div class="lg:col-span-7 space-y-6 text-left">
+
+                <!-- Top Pill Badge -->
+                <div
+                  class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-slate-200/90 shadow-xs text-xs font-semibold text-slate-700 animate-fade-in hover:border-[#00448C]/40 transition-colors">
+                  <span class="w-2 h-2 rounded-full bg-[#00448C] animate-pulse"></span>
+                  <span class="text-[#00448C] font-bold">Scientia Innovation</span>
+                  <!-- <span class="text-slate-300">•</span>
+                  <span class="text-slate-600">Dual R&amp;D Centers: Bangalore &amp; Cochin</span> -->
+                </div>
+
+                <!-- Headline -->
+                <h1
+                  class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-[#002855] tracking-tight leading-[1.15] font-sans">
+                  Transforming Businesses,
+                  <span class="text-gradient-scientia inline">
+                    Shaping Tomorrow
+                  </span>
+                  <span class="inline-flex items-baseline ml-1 tracking-tight select-none font-bold" aria-hidden="true">
+                    <span class="animate-wavy-dot text-[#00448C]" style="animation-delay: 0ms;">.</span>
+                    <span class="animate-wavy-dot text-[#0854A8]" style="animation-delay: 150ms;">.</span>
+                    <span class="animate-wavy-dot text-[#D99400]" style="animation-delay: 300ms;">.</span>
+                    <span class="animate-wavy-dot text-[#F0A400]" style="animation-delay: 450ms;">.</span>
+                  </span>
+                </h1>
+
+                <!-- Subtitle -->
+                <p class="text-sm sm:text-base md:text-lg text-brand-muted max-w-xl font-normal leading-relaxed">
+                  At Scientia, we combine innovation, engineering, and technology to build scalable digital products,
+                  high-throughput cloud platforms, and connected systems that drive real business outcomes.
+                </p>
+
+                <!-- 2 Flagship Product Badges in Hero -->
+                <div class="pt-1 flex flex-wrap items-center gap-3">
+                  <a href="https://parenteye.org" target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-blue-50 border border-blue-200/80 hover:bg-blue-100 transition-colors group">
+                    <svg class="w-4 h-4 text-[#00448C]" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path
+                        d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" />
+                      <path d="M22 10v6" />
+                      <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" />
+                    </svg>
+                    <span class="text-xs font-bold text-slate-800">ParentEye</span>
+                    <span class="text-[10px] text-[#00448C] font-semibold">50,000+ Users</span>
+                    <svg class="w-3 h-3 text-slate-400 group-hover:text-[#00448C]" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M15 3h6v6" />
+                      <path d="M10 14 21 3" />
+                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                    </svg>
+                  </a>
+
+                  <a href="https://shreekhata.in/" target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200/80 hover:bg-amber-100 transition-colors group">
+                    <svg class="w-4 h-4 text-amber-700" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M13 16H8" />
+                      <path d="M14 8H8" />
+                      <path d="M16 12H8" />
+                      <path
+                        d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" />
+                    </svg>
+                    <span class="text-xs font-bold text-slate-800">Shree Khata</span>
+                    <span class="text-[10px] text-amber-800 font-semibold">Smart Ledger</span>
+                    <svg class="w-3 h-3 text-slate-400 group-hover:text-amber-800" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M15 3h6v6" />
+                      <path d="M10 14 21 3" />
+                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                    </svg>
+                  </a>
+                </div>
+
+                <!-- Quick Trust Highlights -->
+                <div class="pt-2 grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs text-slate-600 font-medium">
+                  <div class="flex items-center gap-2">
+                    <svg class="w-4 h-4 text-emerald-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10" />
+                      <path d="m16 9-5.5 5.5L8 12" />
+                    </svg>
+                    <span>10+ Years Track Record</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <svg class="w-4 h-4 text-emerald-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10" />
+                      <path d="m16 9-5.5 5.5L8 12" />
+                    </svg>
+                    <span>99.9% Cloud Uptime</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <svg class="w-4 h-4 text-emerald-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10" />
+                      <path d="m16 9-5.5 5.5L8 12" />
+                    </svg>
+                    <span>Rapid MVP Deployment</span>
+                  </div>
+                </div>
+
+                <!-- Quick Scroll Links -->
+                <div class="pt-3 flex items-center gap-4 text-xs font-bold">
+                  <a href="#products" class="text-[#00448C] hover:text-[#003570] flex items-center gap-1 group">
+                    <span>Explore Platforms</span>
+                    <svg class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" viewBox="0 0 24 24"
+                      fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M5 12h14" />
+                      <path d="m12 5 7 7-7 7" />
+                    </svg>
+                  </a>
+                  <span class="text-slate-300">•</span>
+                  <a href="#services" class="text-slate-600 hover:text-slate-900 flex items-center gap-1">
+                    <span>Engineering Services</span>
+                  </a>
+                </div>
+
+              </div>
+
+              <!-- Right Column: THE INQUIRY FORM AT THE START -->
+              <div class="lg:col-span-5">
+                <div
+                  class="bg-white/95 backdrop-blur-md rounded-3xl p-5 sm:p-7 border border-slate-200/90 shadow-2xl relative text-left"
+                  data-inquiry-card="hero">
+
+                  <!-- Top Header -->
+                  <div class="pb-4 border-b border-slate-100 mb-4">
+                    <h3 class="text-xl font-extrabold text-brand-charcoal tracking-tight">
+                      Start Your Project Inquiry
+                    </h3>
+                    <p class="text-xs text-slate-500 mt-0.5">
+                      Speak directly with our senior technology team.
+                    </p>
+                  </div>
+
+                  <!-- Success State (Shown via JS after PHP response) -->
+                  <div class="js-form-success hidden py-8 text-center space-y-3 animate-fade-in">
+                    <div
+                      class="w-12 h-12 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto">
+                      <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="m16 9-5.5 5.5L8 12" />
+                      </svg>
+                    </div>
+                    <h4 class="text-lg font-bold text-brand-charcoal">
+                      Inquiry Received!
+                    </h4>
+                    <p class="js-success-message text-xs text-slate-600 max-w-xs mx-auto leading-relaxed">
+                      Thank you. Our senior engineering architects will review your brief and contact you within 24
+                      business hours.
+                    </p>
+                    <div class="pt-2">
+                      <button type="button" class="js-reset-form text-xs font-semibold text-[#00448C] hover:underline">
+                        Submit another inquiry
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Hero Inquiry Form -->
+                  <form action="submit-inquiry.php" method="POST" novalidate class="js-php-form space-y-3.5"
+                    data-form-type="hero">
+                    <input type="hidden" name="form_type" value="hero" />
+                    <!-- Honeypot anti-spam field -->
+                    <input type="text" name="company_website" tabindex="-1" autocomplete="off" class="hidden"
+                      aria-hidden="true" />
+
+                    <!-- Name & Email Row -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div>
+                        <div class="flex items-center justify-between mb-1">
+                          <label for="inquiry-name"
+                            class="block text-[11px] font-bold uppercase tracking-wider text-slate-700">
+                            Your Name *
+                          </label>
+                          <span data-valid-badge="name"
+                            class="hidden text-[10px] text-emerald-600 font-semibold items-center gap-0.5">
+                            <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                              stroke-linecap="round" stroke-linejoin="round">
+                              <circle cx="12" cy="12" r="10" />
+                              <path d="m16 9-5.5 5.5L8 12" />
+                            </svg> Valid
+                          </span>
+                        </div>
+                        <input id="inquiry-name" type="text" name="name" required minlength="2" maxlength="60"
+                          autoComplete="name" placeholder="Your Name"
+                          class="w-full px-3.5 py-2.5 rounded-xl border text-sm transition-all focus:outline-none border-slate-200 text-brand-charcoal placeholder-slate-400 focus:ring-2 focus:ring-[#00448C] focus:border-transparent bg-slate-50/50 focus:bg-white" />
+                        <div id="name-error" data-error-for="name"
+                          class="hidden items-center gap-1 text-[11px] text-rose-600 mt-1 font-medium animate-fade-in">
+                          <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10" />
+                            <line x1="12" x2="12" y1="8" y2="12" />
+                            <line x1="12" x2="12.01" y1="16" y2="16" />
+                          </svg>
+                          <span class="js-error-text"></span>
+                        </div>
+                      </div>
+
+                      <div>
+                        <div class="flex items-center justify-between mb-1">
+                          <label for="inquiry-email"
+                            class="block text-[11px] font-bold uppercase tracking-wider text-slate-700">
+                            Work Email *
+                          </label>
+                          <span data-valid-badge="email"
+                            class="hidden text-[10px] text-emerald-600 font-semibold items-center gap-0.5">
+                            <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                              stroke-linecap="round" stroke-linejoin="round">
+                              <circle cx="12" cy="12" r="10" />
+                              <path d="m16 9-5.5 5.5L8 12" />
+                            </svg> Valid
+                          </span>
+                        </div>
+                        <input id="inquiry-email" type="email" name="email" required maxlength="100"
+                          autoComplete="email" spellcheck="false" placeholder="Email"
+                          class="w-full px-3.5 py-2.5 rounded-xl border text-sm transition-all focus:outline-none border-slate-200 text-brand-charcoal placeholder-slate-400 focus:ring-2 focus:ring-[#00448C] focus:border-transparent bg-slate-50/50 focus:bg-white" />
+                        <div id="email-error" data-error-for="email"
+                          class="hidden items-center gap-1 text-[11px] text-rose-600 mt-1 font-medium animate-fade-in">
+                          <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10" />
+                            <line x1="12" x2="12" y1="8" y2="12" />
+                            <line x1="12" x2="12.01" y1="16" y2="16" />
+                          </svg>
+                          <span class="js-error-text"></span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Phone & Inquiry Topic Row -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div>
+                        <div class="flex items-center justify-between mb-1">
+                          <label for="inquiry-phone"
+                            class="block text-[11px] font-bold uppercase tracking-wider text-slate-700">
+                            Phone / WhatsApp *
+                          </label>
+                          <span data-valid-badge="phone"
+                            class="hidden text-[10px] text-emerald-600 font-semibold items-center gap-0.5">
+                            <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                              stroke-linecap="round" stroke-linejoin="round">
+                              <circle cx="12" cy="12" r="10" />
+                              <path d="m16 9-5.5 5.5L8 12" />
+                            </svg> Valid
+                          </span>
+                        </div>
+                        <input id="inquiry-phone" type="tel" name="phone" inputmode="tel" required maxlength="18"
+                          autoComplete="tel" placeholder="xxxxxxxxxx"
+                          class="w-full px-3.5 py-2.5 rounded-xl border text-sm transition-all focus:outline-none border-slate-200 text-brand-charcoal placeholder-slate-400 focus:ring-2 focus:ring-[#00448C] focus:border-transparent bg-slate-50/50 focus:bg-white" />
+                        <div id="phone-error" data-error-for="phone"
+                          class="hidden items-center gap-1 text-[11px] text-rose-600 mt-1 font-medium animate-fade-in">
+                          <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10" />
+                            <line x1="12" x2="12" y1="8" y2="12" />
+                            <line x1="12" x2="12.01" y1="16" y2="16" />
+                          </svg>
+                          <span class="js-error-text"></span>
+                        </div>
+                      </div>
+
+                      <div>
+                        <label for="inquiry-topic"
+                          class="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1">
+                          Inquiry Topic
+                        </label>
+                        <select id="inquiry-topic" name="interest"
+                          class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-brand-charcoal bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00448C] focus:border-transparent transition-all">
+                          <option value="parenteye">ParentEye School ERP Inquiries</option>
+                          <option value="shreekhata">Shree Khata Business Ledger Platform</option>
+                          <option value="custom-product" selected>Custom Product Engineering (MVP to Scale)</option>
+                          <option value="cloud-software">Cloud &amp; Distributed Software</option>
+                          <option value="iot-telematics">IoT &amp; GPS Telemetry Systems</option>
+                          <option value="consulting">Technology Architecture Audit</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <!-- Message Row with Character Counter -->
+                    <div>
+                      <div class="flex items-center justify-between mb-1">
+                        <label for="inquiry-message"
+                          class="block text-[11px] font-bold uppercase tracking-wider text-slate-700">
+                          Project Goals &amp; Requirements
+                        </label>
+                        <span data-char-counter="message" data-max="500" data-warn="450"
+                          class="text-[10px] font-mono text-slate-400">
+                          0/500
+                        </span>
+                      </div>
+                      <textarea id="inquiry-message" name="message" rows="2" maxlength="500"
+                        placeholder="Project Goals & Requirements..."
+                        class="w-full px-3.5 py-2.5 rounded-xl border text-sm transition-all focus:outline-none border-slate-200 text-brand-charcoal placeholder-slate-400 focus:ring-2 focus:ring-[#00448C] focus:border-transparent bg-slate-50/50 focus:bg-white resize-none"></textarea>
+                      <div id="message-error" data-error-for="message"
+                        class="hidden items-center gap-1 text-[11px] text-rose-600 mt-1 font-medium animate-fade-in">
+                        <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <circle cx="12" cy="12" r="10" />
+                          <line x1="12" x2="12" y1="8" y2="12" />
+                          <line x1="12" x2="12.01" y1="16" y2="16" />
+                        </svg>
+                        <span class="js-error-text"></span>
+                      </div>
+                    </div>
+
+                    <!-- Server General Error (if any) -->
+                    <div
+                      class="js-form-server-error hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700 font-medium">
+                    </div>
+
+                    <!-- Submit CTA -->
+                    <button type="submit"
+                      class="js-submit-btn w-full py-3.5 rounded-xl bg-[#00448C] hover:bg-[#003570] text-white font-bold text-xs sm:text-sm transition-all duration-200 shadow-md hover:shadow-[0_4px_25px_-2px_rgba(0,68,140,0.35)] flex items-center justify-center gap-2 group cursor-pointer disabled:opacity-70">
+                      <span class="js-btn-label">Get Free Consultation</span>
+                      <svg class="js-btn-icon w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"
+                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path
+                          d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" />
+                        <path d="m21.854 2.147-10.94 10.939" />
+                      </svg>
+                    </button>
+
+                    <!-- Micro Trust Badges -->
+                    <div
+                      class="pt-2 flex flex-wrap items-center justify-between text-[11px] text-slate-500 gap-2 border-t border-slate-100">
+                      <span class="flex items-center gap-1">
+                        <svg class="w-3.5 h-3.5 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path
+                            d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+                          <path d="m9 12 2 2 4-4" />
+                        </svg>
+                        <span>NDA Protected</span>
+                      </span>
+                      <span class="flex items-center gap-1">
+                        <svg class="w-3.5 h-3.5 text-[#F0A400]" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path
+                            d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+                          <path d="M20 2v4" />
+                          <path d="M22 4h-4" />
+                          <circle cx="4" cy="20" r="2" />
+                        </svg>
+                        <span>24h Response SLA</span>
+                      </span>
+                      <a href="tel:+918879624648"
+                        class="text-slate-600 hover:text-[#00448C] font-semibold flex items-center gap-1">
+                        <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                          stroke-linecap="round" stroke-linejoin="round">
+                          <path
+                            d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" />
+                        </svg>
+                        <span>+91 8879624648</span>
+                      </a>
+                    </div>
+                  </form>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Minimalist Stats Strip -->
+            <div
+              class="mt-14 pt-8 border-t border-slate-200/80 max-w-4xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6">
+              <div
+                class="p-3 rounded-2xl bg-white/70 border border-slate-200/60 shadow-xs hover:bg-white hover:shadow-sm transition-all text-center">
+                <div class="text-2xl sm:text-3xl font-extrabold text-brand-navy font-sans tracking-tight">10+</div>
+                <div class="text-xs font-bold text-slate-700 mt-1">Years Experience</div>
+              </div>
+              <div
+                class="p-3 rounded-2xl bg-white/70 border border-slate-200/60 shadow-xs hover:bg-white hover:shadow-sm transition-all text-center">
+                <div class="text-2xl sm:text-3xl font-extrabold text-brand-navy font-sans tracking-tight">50,000+</div>
+                <div class="text-xs font-bold text-slate-700 mt-1">Active Users</div>
+              </div>
+              <div
+                class="p-3 rounded-2xl bg-white/70 border border-slate-200/60 shadow-xs hover:bg-white hover:shadow-sm transition-all text-center">
+                <div class="text-2xl sm:text-3xl font-extrabold text-brand-navy font-sans tracking-tight">99.9%</div>
+                <div class="text-xs font-bold text-slate-700 mt-1">System Uptime</div>
+              </div>
+              <div
+                class="p-3 rounded-2xl bg-white/70 border border-slate-200/60 shadow-xs hover:bg-white hover:shadow-sm transition-all text-center">
+                <div class="text-2xl sm:text-3xl font-extrabold text-brand-navy font-sans tracking-tight">2</div>
+                <div class="text-xs font-bold text-slate-700 mt-1">Innovation Hubs</div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+
+        <!-- 2. FLAGSHIP PRODUCTS SECTION (PARENTEYE & SHREE KHATA) -->
+        <section id="products" class="py-24 bg-white border-y border-slate-100 relative scroll-mt-20">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <!-- Section Header -->
+            <div class="max-w-3xl mx-auto text-center mb-16">
+              <div
+                class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 text-[#00448C] border border-blue-200/80 text-xs font-bold mb-3">
+                <span>Proprietary Platforms</span>
+              </div>
+              <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-brand-charcoal tracking-tight">
+                Purpose-Built Platforms That Scale.
+              </h2>
+              <p class="mt-4 text-base sm:text-lg text-brand-muted leading-relaxed">
+                Scientia builds and operates mission-critical software platforms that empower educational institutions
+                and modernize business accounting.
+              </p>
+            </div>
+
+            <!-- 2 Flagship Product Showcases -->
+            <div class="space-y-16">
+
+              <!-- PRODUCT 1: PARENTEYE -->
+              <div
+                class="bg-slate-50/70 rounded-3xl p-6 sm:p-8 md:p-12 border border-slate-200/90 shadow-sm hover:shadow-card hover:border-[#00448C]/30 transition-all">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+
+                  <!-- Left Column -->
+                  <div class="lg:col-span-7 space-y-5">
+                    <div class="flex items-center gap-2">
+                      <span
+                        class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-[#00448C] border border-blue-200/80 text-xs font-bold">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                          stroke-linecap="round" stroke-linejoin="round">
+                          <path
+                            d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" />
+                          <path d="M22 10v6" />
+                          <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" />
+                        </svg>
+                        <span>Education Technology (EdTech)</span>
+                      </span>
+                      <span class="text-xs text-slate-400 font-mono">Platform 01</span>
+                    </div>
+
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-brand-charcoal tracking-tight">
+                      ParentEye: Smart School Management ERP
+                    </h3>
+
+                    <p class="text-sm font-semibold text-[#00448C]">
+                      Bridging the communication gap between schools, teachers, parents, and students.
+                    </p>
+
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                      ParentEye transforms school administration by automating daily attendance notifications,
+                      digitizing homework diaries, providing real-time GPS bus tracking, and facilitating secure fee
+                      payments with instant digital receipts.
+                    </p>
+
+                    <!-- 4 Feature Highlights -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                      <div
+                        class="flex items-start gap-2.5 text-xs text-slate-700 bg-white p-3 rounded-xl border border-slate-200/80">
+                        <svg class="w-4 h-4 text-[#00448C] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none"
+                          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <circle cx="12" cy="12" r="10" />
+                          <path d="m16 9-5.5 5.5L8 12" />
+                        </svg>
+                        <span>Instant attendance logging with automatic SMS / Push alerts</span>
+                      </div>
+                      <div
+                        class="flex items-start gap-2.5 text-xs text-slate-700 bg-white p-3 rounded-xl border border-slate-200/80">
+                        <svg class="w-4 h-4 text-[#00448C] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none"
+                          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <circle cx="12" cy="12" r="10" />
+                          <path d="m16 9-5.5 5.5L8 12" />
+                        </svg>
+                        <span>Live GPS school bus tracking with arrival notifications</span>
+                      </div>
+                      <div
+                        class="flex items-start gap-2.5 text-xs text-slate-700 bg-white p-3 rounded-xl border border-slate-200/80">
+                        <svg class="w-4 h-4 text-[#00448C] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none"
+                          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <circle cx="12" cy="12" r="10" />
+                          <path d="m16 9-5.5 5.5L8 12" />
+                        </svg>
+                        <span>Digital homework diary &amp; academic growth analytics</span>
+                      </div>
+                      <div
+                        class="flex items-start gap-2.5 text-xs text-slate-700 bg-white p-3 rounded-xl border border-slate-200/80">
+                        <svg class="w-4 h-4 text-[#00448C] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none"
+                          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <circle cx="12" cy="12" r="10" />
+                          <path d="m16 9-5.5 5.5L8 12" />
+                        </svg>
+                        <span>Integrated tuition fee gateway &amp; digital receipts</span>
+                      </div>
+                    </div>
+
+                    <!-- Stats & Link -->
+                    <div class="pt-4 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200/70">
+                      <div class="flex items-center gap-6">
+                        <div>
+                          <div class="text-xl font-extrabold text-brand-navy">50,000+</div>
+                          <div class="text-[11px] text-slate-500">Active Students &amp; Parents</div>
+                        </div>
+                        <div>
+                          <div class="text-xl font-extrabold text-brand-navy">120+</div>
+                          <div class="text-[11px] text-slate-500">Partner Institutions</div>
+                        </div>
+                      </div>
+
+                      <a href="https://parenteye.org" target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#00448C] hover:bg-[#003570] text-white text-xs font-bold shadow-sm hover:shadow-[0_4px_20px_-2px_rgba(0,68,140,0.35)] transition-all w-full sm:w-auto">
+                        <span>Visit ParentEye (parenteye.org)</span>
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                          stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M15 3h6v6" />
+                          <path d="M10 14 21 3" />
+                          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                        </svg>
+                      </a>
+                    </div>
+                  </div>
+
+                  <!-- Right Column: Visual Mockup -->
+                  <div class="lg:col-span-5 bg-white rounded-2xl p-6 border border-slate-200 shadow-md space-y-4">
+                    <div
+                      class="flex items-center justify-between pb-3 border-b border-slate-100 text-xs font-semibold text-slate-500">
+                      <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                        <span class="font-bold text-slate-700">ParentEye Mobile App</span>
+                      </div>
+                      <span class="text-[10px] font-mono text-slate-400">v3.4 Production</span>
+                    </div>
+
+                    <!-- Student Attendance Pill -->
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between">
+                      <div>
+                        <div class="text-xs font-bold text-slate-800">Aarav Sharma — Grade 9-B</div>
+                        <div class="text-[11px] text-slate-500">St. Mary's Academy • Roll #14</div>
+                      </div>
+                      <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700">
+                        Present (9:02 AM)
+                      </span>
+                    </div>
+
+                    <!-- GPS Transit Status -->
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100 space-y-2">
+                      <div class="flex items-center justify-between text-xs">
+                        <span class="font-bold text-slate-800 flex items-center gap-1.5">
+                          <svg class="w-3.5 h-3.5 text-amber-500" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M8 6v6" />
+                            <path d="M15 6v6" />
+                            <path d="M2 12h19.6" />
+                            <path
+                              d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3" />
+                            <circle cx="7" cy="18" r="2" />
+                            <path d="M9 18h5" />
+                            <circle cx="16" cy="18" r="2" />
+                          </svg>
+                          <span>School Bus Telemetry (Route 12)</span>
+                        </span>
+                        <span class="text-amber-600 font-mono font-semibold">ETA ~4 mins</span>
+                      </div>
+                      <div class="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
+                        <div class="bg-amber-500 h-full w-[70%]"></div>
+                      </div>
+                      <div class="text-[10px] text-slate-400 font-mono flex justify-between">
+                        <span>Campus [Out]</span>
+                        <span class="text-emerald-600 font-semibold">Whitefield Gate [Next]</span>
+                      </div>
+                    </div>
+
+                    <!-- Academic Result -->
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between">
+                      <div>
+                        <div class="text-xs font-bold text-slate-800">Scholastic Term Assessment</div>
+                        <div class="text-[11px] text-slate-500">94.2% Average Score</div>
+                      </div>
+                      <span class="text-xs font-bold text-brand-blue flex items-center gap-1">
+                        <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                          stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M16 7h6v6" />
+                          <path d="m22 7-8.5 8.5-5-5L2 17" />
+                        </svg>
+                        <span>Top 5%</span>
+                      </span>
+                    </div>
+
+                    <div class="pt-2 text-center">
+                      <a href="https://parenteye.org" target="_blank" rel="noopener noreferrer"
+                        class="text-xs font-semibold text-brand-blue hover:underline inline-flex items-center gap-1">
+                        <span>Learn more at parenteye.org</span>
+                        <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                          stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M5 12h14" />
+                          <path d="m12 5 7 7-7 7" />
+                        </svg>
+                      </a>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+
+
+              <!-- PRODUCT 2: SHREE KHATA -->
+              <div
+                class="bg-slate-50/70 rounded-3xl p-6 sm:p-8 md:p-12 border border-slate-200/90 shadow-sm hover:shadow-card hover:border-[#F0A400]/40 transition-all">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+
+                  <!-- Left Column -->
+                  <div class="lg:col-span-7 space-y-5">
+                    <div class="flex items-center gap-2">
+                      <span
+                        class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 text-amber-900 border border-amber-200/80 text-xs font-bold">
+                        <svg class="w-3.5 h-3.5 text-[#F0A400]" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M13 16H8" />
+                          <path d="M14 8H8" />
+                          <path d="M16 12H8" />
+                          <path
+                            d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" />
+                        </svg>
+                        <span>FinTech &amp; Business Accounting</span>
+                      </span>
+                      <span class="text-xs text-slate-400 font-mono">Platform 02</span>
+                    </div>
+
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-brand-charcoal tracking-tight">
+                      Shree Khata: Smart Digital Ledger &amp; Accounts
+                    </h3>
+
+                    <p class="text-sm font-semibold text-amber-800">
+                      Digital Bahi-Khata, automated payment recovery, and real-time cash flow analytics.
+                    </p>
+
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                      Shree Khata replaces traditional paper ledgers and manual calculations with an intelligent digital
+                      bookkeeping platform. Designed for retail merchants, distributors, and growing enterprises to
+                      recover payments 3x faster and eliminate accounting discrepancies.
+                    </p>
+
+                    <!-- 4 Feature Highlights -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                      <div
+                        class="flex items-start gap-2.5 text-xs text-slate-700 bg-white p-3 rounded-xl border border-slate-200/80">
+                        <svg class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none"
+                          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <circle cx="12" cy="12" r="10" />
+                          <path d="m16 9-5.5 5.5L8 12" />
+                        </svg>
+                        <span>Digital credit &amp; debit ledger with 100% automated cloud backup</span>
+                      </div>
+                      <div
+                        class="flex items-start gap-2.5 text-xs text-slate-700 bg-white p-3 rounded-xl border border-slate-200/80">
+                        <svg class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none"
+                          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <circle cx="12" cy="12" r="10" />
+                          <path d="m16 9-5.5 5.5L8 12" />
+                        </svg>
+                        <span>Automated WhatsApp &amp; SMS payment collection reminders</span>
+                      </div>
+                      <div
+                        class="flex items-start gap-2.5 text-xs text-slate-700 bg-white p-3 rounded-xl border border-slate-200/80">
+                        <svg class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none"
+                          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <circle cx="12" cy="12" r="10" />
+                          <path d="m16 9-5.5 5.5L8 12" />
+                        </svg>
+                        <span>Instant GST-ready digital billing, invoices &amp; statements</span>
+                      </div>
+                      <div
+                        class="flex items-start gap-2.5 text-xs text-slate-700 bg-white p-3 rounded-xl border border-slate-200/80">
+                        <svg class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none"
+                          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <circle cx="12" cy="12" r="10" />
+                          <path d="m16 9-5.5 5.5L8 12" />
+                        </svg>
+                        <span>Multi-device synchronization for business owners and accountants</span>
+                      </div>
+                    </div>
+
+                    <!-- Stats & Link -->
+                    <div class="pt-4 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200/70">
+                      <div class="flex items-center gap-6">
+                        <div>
+                          <div class="text-xl font-extrabold text-brand-navy">75%</div>
+                          <div class="text-[11px] text-slate-500">Reconciliation Time Saved</div>
+                        </div>
+                        <div>
+                          <div class="text-xl font-extrabold text-emerald-600">3x Faster</div>
+                          <div class="text-[11px] text-slate-500">Payment Collection Cadence</div>
+                        </div>
+                      </div>
+
+                      <a href="https://shreekhata.in/" target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#F0A400] hover:bg-[#D99400] text-slate-950 font-bold text-xs shadow-sm hover:shadow-[0_4px_20px_-2px_rgba(240,164,0,0.35)] transition-all w-full sm:w-auto">
+                        <span>Visit Shree Khata (shreekhata.in)</span>
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                          stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M15 3h6v6" />
+                          <path d="M10 14 21 3" />
+                          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                        </svg>
+                      </a>
+                    </div>
+                  </div>
+
+                  <!-- Right Column: Visual Mockup -->
+                  <div class="lg:col-span-5 bg-white rounded-2xl p-6 border border-slate-200 shadow-md space-y-4">
+                    <div
+                      class="flex items-center justify-between pb-3 border-b border-slate-100 text-xs font-semibold text-slate-500">
+                      <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                        <span class="font-bold text-slate-700">Shree Khata Console</span>
+                      </div>
+                      <span class="text-[10px] font-mono text-emerald-600 font-bold">100% Cloud Synced</span>
+                    </div>
+
+                    <!-- Balances Grid -->
+                    <div class="grid grid-cols-2 gap-3">
+                      <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-100">
+                        <span class="text-[10px] font-bold text-emerald-800 uppercase">You'll Receive</span>
+                        <div class="text-lg font-extrabold text-emerald-700 mt-0.5 font-mono">₹ 42,500</div>
+                        <span class="text-[10px] text-emerald-600">8 pending balances</span>
+                      </div>
+                      <div class="p-3.5 rounded-xl bg-rose-50/70 border border-rose-100">
+                        <span class="text-[10px] font-bold text-rose-800 uppercase">You'll Pay</span>
+                        <div class="text-lg font-extrabold text-rose-700 mt-0.5 font-mono">₹ 14,200</div>
+                        <span class="text-[10px] text-rose-600">3 supplier accounts</span>
+                      </div>
+                    </div>
+
+                    <!-- Transaction -->
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between">
+                      <div>
+                        <div class="text-xs font-bold text-slate-800">Radha Krishna Stores</div>
+                        <div class="text-[10px] text-slate-500">Bill #1042 • Due in 2 days</div>
+                      </div>
+                      <span class="text-xs font-mono font-bold text-emerald-700">
+                        + ₹ 8,400
+                      </span>
+                    </div>
+
+                    <!-- 1-Tap WhatsApp Reminder -->
+                    <div
+                      class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-between">
+                      <div class="flex items-center gap-2">
+                        <svg class="w-4 h-4 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
+                          <path d="M12 18h.01" />
+                        </svg>
+                        <span class="text-xs font-medium text-emerald-950">WhatsApp Reminder</span>
+                      </div>
+                      <span class="text-[10px] font-bold text-emerald-800 bg-white px-2 py-0.5 rounded shadow-xs">
+                        1-Tap Dispatched
+                      </span>
+                    </div>
+
+                    <div class="pt-2 text-center">
+                      <a href="https://shreekhata.in/" target="_blank" rel="noopener noreferrer"
+                        class="text-xs font-semibold text-emerald-600 hover:underline inline-flex items-center gap-1">
+                        <span>Learn more at shreekhata.in</span>
+                        <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                          stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M5 12h14" />
+                          <path d="m12 5 7 7-7 7" />
+                        </svg>
+                      </a>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </section>
+
+
+        <!-- 3. CORE CAPABILITIES & SERVICES -->
+        <section id="services" class="py-24 bg-brand-bg relative scroll-mt-20">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="max-w-3xl mx-auto text-center mb-16">
+              <div
+                class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 text-[#00448C] border border-blue-200/80 text-xs font-bold mb-3">
+                <svg class="w-3.5 h-3.5 text-[#F0A400]" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path
+                    d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
+                  <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
+                  <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />
+                </svg>
+                <span>Full-Lifecycle Engineering</span>
+              </div>
+              <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-brand-charcoal tracking-tight">
+                What We Do: Engineering Services
+              </h2>
+              <p class="mt-4 text-base sm:text-lg text-brand-muted leading-relaxed">
+                From lean initial MVP architectures to high-throughput cloud backends and IoT telemetry, we build
+                software built for long-term reliability.
+              </p>
+            </div>
+
+            <!-- 4 Clean Bento Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <!-- Service 1 -->
+              <div
+                class="bg-white rounded-3xl p-8 sm:p-10 border border-slate-200/90 shadow-sm hover:shadow-card hover:border-[#00448C]/40 transition-all flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-6">
+                    <div
+                      class="w-12 h-12 rounded-2xl bg-blue-50 text-[#00448C] border border-blue-100 flex items-center justify-center shadow-xs">
+                      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path
+                          d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
+                        <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
+                        <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />
+                      </svg>
+                    </div>
+                    <span class="text-xs font-mono font-bold text-slate-400">01</span>
+                  </div>
+                  <h3 class="text-2xl font-bold text-brand-charcoal mb-2">Product Engineering</h3>
+                  <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                    We turn ambitious concepts into market-ready digital products using lean MVP methodologies,
+                    high-cadence sprint cycles, and scalable architectures.
+                  </p>
+                </div>
+                <div class="pt-4 border-t border-slate-100 flex flex-wrap gap-2">
+                  <span
+                    class="text-xs font-mono bg-slate-50 text-slate-700 border border-slate-200/80 px-2.5 py-1 rounded-lg">React</span>
+                  <span
+                    class="text-xs font-mono bg-slate-50 text-slate-700 border border-slate-200/80 px-2.5 py-1 rounded-lg">Node.js</span>
+                  <span
+                    class="text-xs font-mono bg-slate-50 text-slate-700 border border-slate-200/80 px-2.5 py-1 rounded-lg">TypeScript</span>
+                  <span
+                    class="text-xs font-mono bg-slate-50 text-slate-700 border border-slate-200/80 px-2.5 py-1 rounded-lg">PostgreSQL</span>
+                  <span
+                    class="text-xs font-mono bg-slate-50 text-slate-700 border border-slate-200/80 px-2.5 py-1 rounded-lg">AWS</span>
+                </div>
+              </div>
+
+              <!-- Service 2 -->
+              <div
+                class="bg-white rounded-3xl p-8 sm:p-10 border border-slate-200/90 shadow-sm hover:shadow-card hover:border-[#00448C]/40 transition-all flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-6">
+                    <div
+                      class="w-12 h-12 rounded-2xl bg-blue-50 text-[#00448C] border border-blue-100 flex items-center justify-center shadow-xs">
+                      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m18 16 4-4-4-4" />
+                        <path d="m6 8-4 4 4 4" />
+                        <path d="m14.5 4-5 16" />
+                      </svg>
+                    </div>
+                    <span class="text-xs font-mono font-bold text-slate-400">02</span>
+                  </div>
+                  <h3 class="text-2xl font-bold text-brand-charcoal mb-2">Cloud &amp; Software Development</h3>
+                  <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                    Full-stack software engineering delivering secure, high-throughput web applications, microservices,
+                    and resilient REST &amp; GraphQL APIs.
+                  </p>
+                </div>
+                <div class="pt-4 border-t border-slate-100 flex flex-wrap gap-2">
+                  <span
+                    class="text-xs font-mono bg-slate-50 text-slate-700 border border-slate-200/80 px-2.5 py-1 rounded-lg">Next.js</span>
+                  <span
+                    class="text-xs font-mono bg-slate-50 text-slate-700 border border-slate-200/80 px-2.5 py-1 rounded-lg">Python</span>
+                  <span
+                    class="text-xs font-mono bg-slate-50 text-slate-700 border border-slate-200/80 px-2.5 py-1 rounded-lg">Go</span>
+                  <span
+                    class="text-xs font-mono bg-slate-50 text-slate-700 border border-slate-200/80 px-2.5 py-1 rounded-lg">Kubernetes</span>
+                  <span
+                    class="text-xs font-mono bg-slate-50 text-slate-700 border border-slate-200/80 px-2.5 py-1 rounded-lg">Redis</span>
+                </div>
+              </div>
+
+              <!-- Service 3 -->
+              <div
+                class="bg-white rounded-3xl p-8 sm:p-10 border border-slate-200/90 shadow-sm hover:shadow-card hover:border-[#00448C]/40 transition-all flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-6">
+                    <div
+                      class="w-12 h-12 rounded-2xl bg-blue-50 text-[#00448C] border border-blue-100 flex items-center justify-center shadow-xs">
+                      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path
+                          d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+                        <path d="M20 2v4" />
+                        <path d="M22 4h-4" />
+                        <circle cx="4" cy="20" r="2" />
+                      </svg>
+                    </div>
+                    <span class="text-xs font-mono font-bold text-slate-400">03</span>
+                  </div>
+                  <h3 class="text-2xl font-bold text-brand-charcoal mb-2">Digital Transformation</h3>
+                  <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                    Modernizing legacy operations, eliminating paperwork, and automating business workflows with custom
+                    cloud enterprise portals.
+                  </p>
+                </div>
+                <div class="pt-4 border-t border-slate-100 flex flex-wrap gap-2">
+                  <span
+                    class="text-xs font-mono bg-slate-50 text-slate-700 border border-slate-200/80 px-2.5 py-1 rounded-lg">Workflow
+                    Automation</span>
+                  <span
+                    class="text-xs font-mono bg-slate-50 text-slate-700 border border-slate-200/80 px-2.5 py-1 rounded-lg">Legacy
+                    Refactoring</span>
+                  <span
+                    class="text-xs font-mono bg-slate-50 text-slate-700 border border-slate-200/80 px-2.5 py-1 rounded-lg">Microservices</span>
+                </div>
+              </div>
+
+              <!-- Service 4 -->
+              <div
+                class="bg-white rounded-3xl p-8 sm:p-10 border border-slate-200/90 shadow-sm hover:shadow-card hover:border-[#00448C]/40 transition-all flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-6">
+                    <div
+                      class="w-12 h-12 rounded-2xl bg-blue-50 text-[#00448C] border border-blue-100 flex items-center justify-center shadow-xs">
+                      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 20v2" />
+                        <path d="M12 2v2" />
+                        <path d="M17 20v2" />
+                        <path d="M17 2v2" />
+                        <path d="M2 12h2" />
+                        <path d="M2 17h2" />
+                        <path d="M2 7h2" />
+                        <path d="M20 12h2" />
+                        <path d="M20 17h2" />
+                        <path d="M20 7h2" />
+                        <path d="M7 20v2" />
+                        <path d="M7 2v2" />
+                        <rect x="4" y="4" width="16" height="16" rx="2" />
+                        <rect x="8" y="8" width="8" height="8" rx="1" />
+                      </svg>
+                    </div>
+                    <span class="text-xs font-mono font-bold text-slate-400">04</span>
+                  </div>
+                  <h3 class="text-2xl font-bold text-brand-charcoal mb-2">IoT &amp; Connected Systems</h3>
+                  <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                    Connecting edge hardware with cloud intelligence: real-time GPS telemetry, sensor data streaming,
+                    and fleet monitoring pipelines.
+                  </p>
+                </div>
+                <div class="pt-4 border-t border-slate-100 flex flex-wrap gap-2">
+                  <span
+                    class="text-xs font-mono bg-slate-50 text-slate-700 border border-slate-200/80 px-2.5 py-1 rounded-lg">MQTT</span>
+                  <span
+                    class="text-xs font-mono bg-slate-50 text-slate-700 border border-slate-200/80 px-2.5 py-1 rounded-lg">WebSockets</span>
+                  <span
+                    class="text-xs font-mono bg-slate-50 text-slate-700 border border-slate-200/80 px-2.5 py-1 rounded-lg">GPS
+                    Telematics</span>
+                  <span
+                    class="text-xs font-mono bg-slate-50 text-slate-700 border border-slate-200/80 px-2.5 py-1 rounded-lg">AWS
+                    IoT</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+
+        <!-- 4. ABOUT SCIENTIA & CORE PHILOSOPHY -->
+        <section id="about" class="py-24 bg-white border-y border-slate-100 relative scroll-mt-20">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+
+              <!-- Left Content -->
+              <div class="lg:col-span-7 space-y-6 text-left">
+                <div
+                  class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 text-[#00448C] border border-blue-200/80 text-xs font-bold">
+                  <svg class="w-3.5 h-3.5 text-[#F0A400]" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path
+                      d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+                    <path d="M20 2v4" />
+                    <path d="M22 4h-4" />
+                    <circle cx="4" cy="20" r="2" />
+                  </svg>
+                  <span>Our Philosophy</span>
+                </div>
+
+                <h2
+                  class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-brand-charcoal tracking-tight leading-tight">
+                  "Products Are Evolved, Not Built."
+                </h2>
+
+                <blockquote
+                  class="p-4 rounded-2xl bg-blue-50/60 border-l-4 border-[#00448C] text-slate-800 font-medium text-sm sm:text-base italic leading-relaxed">
+                  "We believe in lean thinking, user empathy, and continuous agile evolution to transform ambitious
+                  ideas into market-fitting products."
+                </blockquote>
+
+                <p class="text-brand-muted text-sm sm:text-base leading-relaxed">
+                  Founded in 2016 and led by technology executives with VP-level backgrounds at <strong>JP Morgan Chase,
+                    Sasken, and HP</strong>, Scientia brings enterprise-level engineering standards to software
+                  development.
+                </p>
+
+                <p class="text-brand-muted text-sm sm:text-base leading-relaxed">
+                  Rather than building bloated software in isolation, we apply lean thinking, rapid feedback loops, and
+                  user empathy to eliminate adoption friction and build digital products that people love.
+                </p>
+
+                <!-- 4 Value Pills -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs font-semibold text-slate-700">
+                  <div class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+                    <svg class="w-4 h-4 text-emerald-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10" />
+                      <path d="m16 9-5.5 5.5L8 12" />
+                    </svg>
+                    <span>Lean, Agile Product Engineering</span>
+                  </div>
+                  <div class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+                    <svg class="w-4 h-4 text-emerald-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10" />
+                      <path d="m16 9-5.5 5.5L8 12" />
+                    </svg>
+                    <span>Enterprise Security &amp; Cloud Rigor</span>
+                  </div>
+                  <div class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+                    <svg class="w-4 h-4 text-emerald-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10" />
+                      <path d="m16 9-5.5 5.5L8 12" />
+                    </svg>
+                    <span>Dual Hubs: Bangalore &amp; Cochin</span>
+                  </div>
+                  <div class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+                    <svg class="w-4 h-4 text-emerald-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10" />
+                      <path d="m16 9-5.5 5.5L8 12" />
+                    </svg>
+                    <span>User Adoption First Focus</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right: Leadership & Credibility Card -->
+
+              <div
+                class="lg:col-span-5 bg-slate-50/80 rounded-3xl p-7 sm:p-8 border border-slate-200/90 space-y-6 shadow-sm text-left">
+
+                <div
+                  class="flex items-center justify-between pb-3 border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-400">
+                  <span>Executive Leadership</span>
+                  <span class="text-brand-blue font-mono">15+ Yrs Exp</span>
+                </div>
+
+                <div class="flex items-start gap-4">
+                  <div
+                    class="w-12 h-12 rounded-2xl bg-brand-navy text-white font-bold font-mono text-sm flex items-center justify-center shrink-0 shadow-sm">
+                    AM
+                  </div>
+                  <div>
+                    <div class="text-base font-bold text-brand-charcoal">Alex Morgan</div>
+                    <div class="text-xs font-semibold text-brand-blue mb-1">Chief Executive Officer</div>
+                    <div class="text-xs text-slate-500 leading-relaxed">
+                      Passionate about business innovation, strategic growth, and building technology-driven
+                      organizations.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-4">
+                  <div
+                    class="w-12 h-12 rounded-2xl bg-brand-navy text-white font-bold font-mono text-sm flex items-center justify-center shrink-0 shadow-sm">
+                    SK
+                  </div>
+                  <div>
+                    <div class="text-base font-bold text-brand-charcoal">Sarah Kim</div>
+                    <div class="text-xs font-semibold text-brand-blue mb-1">Chief Technology Officer</div>
+                    <div class="text-xs text-slate-500 leading-relaxed">
+                      Focused on modern software architecture, emerging technologies, and delivering scalable digital
+                      solutions.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-4">
+                  <div
+                    class="w-12 h-12 rounded-2xl bg-brand-navy text-white font-bold font-mono text-sm flex items-center justify-center shrink-0 shadow-sm">
+                    RJ
+                  </div>
+                  <div>
+                    <div class="text-base font-bold text-brand-charcoal">Ryan Johnson</div>
+                    <div class="text-xs font-semibold text-brand-blue mb-1">Head of Product</div>
+                    <div class="text-xs text-slate-500 leading-relaxed">
+                      Dedicated to product strategy, user experience, and transforming creative ideas into meaningful
+                      products.
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  class="pt-4 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500 font-mono">
+                  <span>Established: March 2018</span>
+                  <span class="text-emerald-700 font-bold">Demo Company</span>
+                </div>
+
+              </div>
+
+
+            </div>
+
+          </div>
+        </section>
+
+
+        <!-- 5. CONTACT & HUBS SECTION -->
+        <section id="contact" class="py-24 bg-slate-50/60 scroll-mt-20">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <!-- Header -->
+            <div class="max-w-2xl mx-auto text-center mb-16">
+              <span
+                class="text-xs font-bold uppercase tracking-wider text-[#00448C] bg-blue-50 border border-blue-200/80 px-3 py-1 rounded-full">
+                Contact Us
+              </span>
+              <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-charcoal tracking-tight mt-4">
+                Have an Idea? Let's Build Something Great.
+              </h2>
+              <p class="mt-3 text-base text-brand-muted leading-relaxed">
+                Reach out to discuss your software engineering needs, or inquire about our ParentEye and Shree Khata
+                platforms.
+              </p>
+            </div>
+
+            <!-- 2-Column Content -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+
+              <!-- Left Column: Office Contacts -->
+              <div class="lg:col-span-5 space-y-6">
+
+                <!-- Quick Contact Card -->
+                <div class="bg-white rounded-3xl p-7 border border-slate-200/80 shadow-sm space-y-5">
+                  <h3 class="text-base font-bold text-brand-charcoal">
+                    Direct Channels
+                  </h3>
+
+                  <div class="space-y-4 text-xs">
+                    <div class="flex items-center gap-3">
+                      <div
+                        class="w-8 h-8 rounded-lg bg-blue-50 text-[#00448C] flex items-center justify-center shrink-0">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                          stroke-linecap="round" stroke-linejoin="round">
+                          <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
+                          <rect x="2" y="4" width="20" height="16" rx="2" />
+                        </svg>
+                      </div>
+                      <div>
+                        <span class="text-slate-400 block font-medium">Email</span>
+                        <a href="mailto:mail@scientiaindia.com"
+                          class="text-sm font-semibold text-brand-charcoal hover:text-[#00448C]">
+                          mail@scientiaindia.com
+                        </a>
+                      </div>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                      <div
+                        class="w-8 h-8 rounded-lg bg-amber-50 text-[#F0A400] flex items-center justify-center shrink-0">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                          stroke-linecap="round" stroke-linejoin="round">
+                          <path
+                            d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" />
+                        </svg>
+                      </div>
+                      <div>
+                        <span class="text-slate-400 block font-medium">Phone Support</span>
+                        <div
+                          class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-semibold text-brand-charcoal">
+                          <a href="tel:+918879624648" class="hover:text-[#00448C]">+91 8879624648</a>
+                          <!-- <span>•</span> -->
+                          <!-- <a href="tel:+918879624648" class="hover:text-[#00448C]">+91 8879624648</a> -->
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Bangalore Office -->
+                  <!-- <div class="pt-4 border-t border-slate-100">
+                    <div class="flex items-center gap-2 text-xs font-bold text-brand-charcoal mb-1">
+                      <svg class="w-3.5 h-3.5 text-[#00448C]" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path
+                          d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+                        <circle cx="12" cy="10" r="3" />
+                      </svg>
+                      <span>Bangalore Engineering Hub</span>
+                    </div>
+                    <p class="text-xs text-slate-500 pl-5 leading-relaxed">
+                      113, Regal, Whitefield, Bangalore, Karnataka - 560048
+                    </p>
+                  </div> -->
+
+                  <!-- Cochin Office -->
+                  <div class="pt-2 border-t border-slate-100">
+                    <div class="flex items-center gap-2 text-xs font-bold text-brand-charcoal mb-1">
+                      <svg class="w-3.5 h-3.5 text-[#00448C]" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path
+                          d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+                        <circle cx="12" cy="10" r="3" />
+                      </svg>
+                      <span>Office Address</span>
+                    </div>
+                    <p class="text-xs text-slate-500 pl-5 leading-relaxed">
+                      Plot No. 3-4, Krishna Enclave, 2nd Floor, Patrakar Colony Road, Near The Narayan School, Mansarovar, Jaipur, Rajasthan – 302020, India
+                    </p>
+                  </div>
+                </div>
+
+                <div
+                  class="p-4 rounded-2xl bg-white/70 border border-slate-200/70 text-xs text-slate-500 flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-emerald-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path
+                      d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+                    <path d="m9 12 2 2 4-4" />
+                  </svg>
+                  <span>We sign Non-Disclosure Agreements (NDAs) to protect your project concepts.</span>
+                </div>
+
+              </div>
+
+              <!-- Right Column: Clean Form -->
+              <div class="lg:col-span-7">
+                <div class="bg-white rounded-3xl p-6 sm:p-8 md:p-10 border border-slate-200/80 shadow-sm"
+                  data-inquiry-card="contact">
+
+                  <!-- Success State (Shown via JS after PHP response) -->
+                  <div class="js-form-success hidden text-center py-10 space-y-4">
+                    <div
+                      class="w-12 h-12 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto">
+                      <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="m16 9-5.5 5.5L8 12" />
+                      </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-charcoal">
+                      Thank You for Reaching Out!
+                    </h3>
+                    <p class="js-success-message text-slate-500 text-xs sm:text-sm max-w-sm mx-auto leading-relaxed">
+                      We have received your message. Our engineering team will review your project details and get back
+                      to you within 24 business hours.
+                    </p>
+                    <button type="button"
+                      class="js-reset-form mt-4 text-xs font-semibold text-brand-blue hover:underline">
+                      Send another message
+                    </button>
+                  </div>
+
+                  <!-- Contact Form -->
+                  <form action="submit-inquiry.php" method="POST" novalidate class="js-php-form space-y-4"
+                    data-form-type="contact">
+                    <input type="hidden" name="form_type" value="contact" />
+                    <!-- Honeypot anti-spam field -->
+                    <input type="text" name="company_website" tabindex="-1" autocomplete="off" class="hidden"
+                      aria-hidden="true" />
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                          <label for="contact-name" class="block text-xs font-semibold text-slate-700">
+                            Your Name *
+                          </label>
+                          <span data-valid-badge="name"
+                            class="hidden text-[10px] text-emerald-600 font-semibold items-center gap-0.5">
+                            <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                              stroke-linecap="round" stroke-linejoin="round">
+                              <circle cx="12" cy="12" r="10" />
+                              <path d="m16 9-5.5 5.5L8 12" />
+                            </svg> Valid
+                          </span>
+                        </div>
+                        <input id="contact-name" type="text" name="name" required minlength="2" maxlength="60"
+                          autoComplete="name" placeholder="Your Name"
+                          class="w-full px-3.5 py-2.5 rounded-xl border text-sm transition-all focus:outline-none border-slate-200 text-brand-charcoal placeholder-slate-400 focus:ring-2 focus:ring-[#00448C]/20 focus:border-[#00448C] bg-slate-50/50 focus:bg-white" />
+                        <div id="contact-name-error" data-error-for="name"
+                          class="hidden items-center gap-1 text-[11px] text-rose-600 mt-1 font-medium animate-fade-in">
+                          <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10" />
+                            <line x1="12" x2="12" y1="8" y2="12" />
+                            <line x1="12" x2="12.01" y1="16" y2="16" />
+                          </svg>
+                          <span class="js-error-text"></span>
+                        </div>
+                      </div>
+
+                      <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                          <label for="contact-email" class="block text-xs font-semibold text-slate-700">
+                            Work Email *
+                          </label>
+                          <span data-valid-badge="email"
+                            class="hidden text-[10px] text-emerald-600 font-semibold items-center gap-0.5">
+                            <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                              stroke-linecap="round" stroke-linejoin="round">
+                              <circle cx="12" cy="12" r="10" />
+                              <path d="m16 9-5.5 5.5L8 12" />
+                            </svg> Valid
+                          </span>
+                        </div>
+                        <input id="contact-email" type="email" name="email" required maxlength="100"
+                          autoComplete="email" spellcheck="false" placeholder="Email"
+                          class="w-full px-3.5 py-2.5 rounded-xl border text-sm transition-all focus:outline-none border-slate-200 text-brand-charcoal placeholder-slate-400 focus:ring-2 focus:ring-[#00448C]/20 focus:border-[#00448C] bg-slate-50/50 focus:bg-white" />
+                        <div id="contact-email-error" data-error-for="email"
+                          class="hidden items-center gap-1 text-[11px] text-rose-600 mt-1 font-medium animate-fade-in">
+                          <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10" />
+                            <line x1="12" x2="12" y1="8" y2="12" />
+                            <line x1="12" x2="12.01" y1="16" y2="16" />
+                          </svg>
+                          <span class="js-error-text"></span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                          <label for="contact-phone" class="block text-xs font-semibold text-slate-700">
+                            Phone Number
+                          </label>
+                          <span data-valid-badge="phone"
+                            class="hidden text-[10px] text-emerald-600 font-semibold items-center gap-0.5">
+                            <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                              stroke-linecap="round" stroke-linejoin="round">
+                              <circle cx="12" cy="12" r="10" />
+                              <path d="m16 9-5.5 5.5L8 12" />
+                            </svg> Valid
+                          </span>
+                        </div>
+                        <input id="contact-phone" type="tel" name="phone" inputmode="tel" maxlength="18"
+                          autoComplete="tel" placeholder="xxxxxxxxxx"
+                          class="w-full px-3.5 py-2.5 rounded-xl border text-sm transition-all focus:outline-none border-slate-200 text-brand-charcoal placeholder-slate-400 focus:ring-2 focus:ring-[#00448C]/20 focus:border-[#00448C] bg-slate-50/50 focus:bg-white" />
+                        <div id="contact-phone-error" data-error-for="phone"
+                          class="hidden items-center gap-1 text-[11px] text-rose-600 mt-1 font-medium animate-fade-in">
+                          <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10" />
+                            <line x1="12" x2="12" y1="8" y2="12" />
+                            <line x1="12" x2="12.01" y1="16" y2="16" />
+                          </svg>
+                          <span class="js-error-text"></span>
+                        </div>
+                      </div>
+
+                      <div>
+                        <label for="contact-topic" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                          Inquiry Topic
+                        </label>
+                        <select id="contact-topic" name="product"
+                          class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#00448C] transition-all">
+                          <option value="general" selected>Custom Software / Product Engineering</option>
+                          <option value="parenteye">ParentEye School ERP Inquiries</option>
+                          <option value="shreekhata">Shree Khata Business Ledger Inquiries</option>
+                          <option value="consulting">Technology Architecture Consulting</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div>
+                      <div class="flex items-center justify-between mb-1.5">
+                        <label for="contact-message" class="block text-xs font-semibold text-slate-700">
+                          Message / Project Details *
+                        </label>
+                        <span data-char-counter="message" data-max="1000" data-warn="900"
+                          class="text-[10px] font-mono text-slate-400">
+                          0/1000
+                        </span>
+                      </div>
+                      <textarea id="contact-message" name="message" rows="4" required minlength="10" maxlength="1000"
+                        placeholder="Message / Project Details..."
+                        class="w-full px-3.5 py-2.5 rounded-xl border text-sm transition-all focus:outline-none border-slate-200 text-brand-charcoal placeholder-slate-400 focus:ring-2 focus:ring-[#00448C]/20 focus:border-[#00448C] bg-slate-50/50 focus:bg-white resize-y"></textarea>
+                      <div id="contact-message-error" data-error-for="message"
+                        class="hidden items-center gap-1 text-[11px] text-rose-600 mt-1 font-medium animate-fade-in">
+                        <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <circle cx="12" cy="12" r="10" />
+                          <line x1="12" x2="12" y1="8" y2="12" />
+                          <line x1="12" x2="12.01" y1="16" y2="16" />
+                        </svg>
+                        <span class="js-error-text"></span>
+                      </div>
+                    </div>
+
+                    <!-- Server General Error (if any) -->
+                    <div
+                      class="js-form-server-error hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700 font-medium">
+                    </div>
+
+                    <button type="submit"
+                      class="js-submit-btn w-full py-3.5 rounded-xl bg-[#00448C] hover:bg-[#003570] text-white font-bold text-xs sm:text-sm transition-all duration-200 shadow-sm hover:shadow-[0_4px_20px_-2px_rgba(0,68,140,0.35)] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70">
+                      <span class="js-btn-label">Submit Inquiry</span>
+                      <svg class="js-btn-icon w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path
+                          d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" />
+                        <path d="m21.854 2.147-10.94 10.939" />
+                      </svg>
+                    </button>
+                  </form>
+
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-50 text-slate-700 pt-16 pb-12 border-t border-slate-200">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Main Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-slate-200">
+
+          <!-- Brand Col -->
+          <div class="lg:col-span-5 space-y-4 text-left">
+            <div class="flex items-center">
+              <img src="images/logo.png" alt="Scientia"
+                class="h-8 sm:h-9 w-auto object-contain transition-transform duration-200" loading="eager" />
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 max-w-sm leading-relaxed">
+              At Scientia, we combine innovation, engineering, and technology to build scalable digital products,
+              high-throughput cloud platforms, and modern enterprise solutions.
+            </p>
+            <!-- <div class="text-xs text-slate-500 font-mono">
+              Engineering Hubs: <strong>Bangalore &amp; Cochin, India</strong>
+            </div> -->
+          </div>
+
+          <!-- Products Col -->
+          <div class="lg:col-span-3 space-y-3 text-left">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-900">
+              Our Products
+            </h4>
+            <ul class="space-y-2 text-xs">
+              <li>
+                <a href="https://parenteye.org" target="_blank" rel="noopener noreferrer"
+                  class="text-slate-600 hover:text-[#00448C] transition-colors flex items-center gap-1.5">
+                  <span class="font-semibold text-slate-800">ParentEye</span>
+                  <span
+                    class="text-[10px] bg-blue-50 text-[#00448C] px-1.5 py-0.2 rounded font-medium border border-blue-200/60">EdTech</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://shreekhata.in/" target="_blank" rel="noopener noreferrer"
+                  class="text-slate-600 hover:text-[#00448C] transition-colors flex items-center gap-1.5">
+                  <span class="font-semibold text-slate-800">Shree Khata</span>
+                  <span
+                    class="text-[10px] bg-amber-50 text-amber-800 px-1.5 py-0.2 rounded font-medium border border-amber-200/60">FinTech</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Quick Links -->
+          <div class="lg:col-span-2 space-y-3 text-left">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-900">
+              Navigation
+            </h4>
+            <ul class="space-y-2 text-xs text-slate-600">
+              <li><a href="index.html#products" class="hover:text-[#00448C] transition-colors">Products</a></li>
+              <li><a href="index.html#services" class="hover:text-[#00448C] transition-colors">Services</a></li>
+              <li><a href="index.html#about" class="hover:text-[#00448C] transition-colors">About Us</a></li>
+              <li><a href="index.html#contact" class="hover:text-[#00448C] transition-colors">Contact</a></li>
+            </ul>
+          </div>
+
+          <!-- Contact Col -->
+          <div class="lg:col-span-2 space-y-2 text-xs text-slate-600 text-left">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-900 mb-3">
+              Direct Contact
+            </h4>
+            <a href="mailto:mail@scientiaindia.com"
+              class="block text-slate-800 hover:text-[#00448C] font-medium transition-colors">
+              mail@scientiaindia.com
+            </a>
+            <a href="tel:+918879624648" class="block text-slate-700 hover:text-[#00448C] transition-colors">
+              +91 8879624648
+            </a>
+            <!-- <div class="text-[11px] text-slate-500 pt-1">
+              Bangalore: 113, Regal, Whitefield
+            </div> -->
+          </div>
+
+        </div>
+
+        <!-- Bottom -->
+        <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-3">
+          <span>
+            © <span class="js-current-year">2026</span> Scientia Innovation Private Limited. All rights reserved.
+          </span>
+          <span class="font-mono text-[11px] text-slate-800 font-semibold">
+            Products are evolved, not built.
+          </span>
+        </div>
+
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+
 </html>
