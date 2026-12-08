@@ -8,8 +8,20 @@
 error_reporting(0);
 
 // Configuration
-$recipientEmail = 'mail@scientiaindia.com';
+$recipientEmail = 'support@scientiaindia.com';
+$fromEmail      = 'tech@scientiaindia.com';
 $siteTitle      = 'Scientia India';
+
+// Gmail SMTP Emailer configuration (converted from Nodemailer Gmail transporter)
+$smtpConfig = array(
+    'enabled'    => true,
+    'host'       => 'smtp.gmail.com',
+    'port'       => 465,
+    'encryption' => 'ssl', // 'ssl' (SMTPS port 465) or 'tls' (STARTTLS port 587)
+    'username'   => 'marketing@anahmarketing.com',
+    'password'   => 'lgyyjpszrmxwapbc',
+    'timeout'    => 15
+);
 
 /**
  * Determine whether the client expects a JSON response (AJAX fetch).
@@ -54,10 +66,223 @@ function validatePhone($phone, $isRequired) {
     if (strlen($digitsOnly) > 15) {
         return 'Phone number cannot exceed 15 digits';
     }
-    if (!preg_match('/^[+]?[(]?[0-9]{1,4}[)]?[-\s.\/0-9]{7,15}$/', $phone)) {
+    if (!preg_match('/^[+]?(?:[\s\-().\/]*[0-9]){10,15}[\s\-().\/]*$/', $phone)) {
         return 'Please enter a valid phone number format';
     }
     return '';
+}
+
+/**
+ * Strip CR/LF and encode header display name or subject safely for UTF-8.
+ */
+function sanitizeHeaderValue($value) {
+    return str_replace(array("\r", "\n"), '', (string) $value);
+}
+
+/**
+ * Encode a MIME header value using UTF-8 Base64 when non-ASCII characters are present.
+ */
+function encodeMimeHeader($value) {
+    $clean = sanitizeHeaderValue($value);
+    if (preg_match('/[^\x20-\x7E]/', $clean)) {
+        return '=?UTF-8?B?' . base64_encode($clean) . '?=';
+    }
+    return $clean;
+}
+
+/**
+ * Read a complete SMTP response (including multi-line 250-... responses) and check expected code.
+ */
+function smtpExpect($socket, $expectedCodes) {
+    $response = '';
+    while (($line = fgets($socket, 515)) !== false) {
+        $response .= $line;
+        if (strlen($line) < 4 || substr($line, 3, 1) === ' ') {
+            break;
+        }
+    }
+    if ($response === '') {
+        return array(false, 'Empty response from SMTP server');
+    }
+    $code = (int) substr($response, 0, 3);
+    if (!in_array($code, (array) $expectedCodes, true)) {
+        return array(false, trim($response));
+    }
+    return array(true, trim($response));
+}
+
+/**
+ * Send a command over SMTP and assert expected status code(s).
+ */
+function smtpCommand($socket, $command, $expectedCodes) {
+    fwrite($socket, $command . "\r\n");
+    return smtpExpect($socket, $expectedCodes);
+}
+
+/**
+ * Send email via authenticated SMTP socket (supports TLS/STARTTLS and SSL).
+ */
+function sendViaSmtp($smtp, $to, $fromEmail, $fromName, $replyToEmail, $replyToName, $subject, $rawHeaders, $body) {
+    $host = isset($smtp['host']) ? trim($smtp['host']) : '';
+    $port = isset($smtp['port']) ? (int) $smtp['port'] : 587;
+    $enc  = isset($smtp['encryption']) ? strtolower(trim($smtp['encryption'])) : 'tls';
+    $user = isset($smtp['username']) ? (string) $smtp['username'] : '';
+    $pass = isset($smtp['password']) ? (string) $smtp['password'] : '';
+    $timeout = isset($smtp['timeout']) ? (int) $smtp['timeout'] : 15;
+
+    if ($host === '' || $port <= 0) {
+        return array('sent' => false, 'method' => 'smtp', 'error' => 'SMTP host or port is not configured.');
+    }
+
+    $remote = ($enc === 'ssl' ? 'ssl://' : 'tcp://') . $host . ':' . $port;
+    $errno  = 0;
+    $errstr = '';
+    $socket = @stream_socket_client($remote, $errno, $errstr, $timeout);
+    if (!$socket) {
+        return array('sent' => false, 'method' => 'smtp', 'error' => "SMTP connection failed: {$errstr} ({$errno})");
+    }
+    stream_set_timeout($socket, $timeout);
+
+    list($ok, $msg) = smtpExpect($socket, array(220));
+    if (!$ok) {
+        fclose($socket);
+        return array('sent' => false, 'method' => 'smtp', 'error' => "SMTP greeting error: {$msg}");
+    }
+
+    $rawHost    = isset($_SERVER['SERVER_NAME']) ? trim($_SERVER['SERVER_NAME']) : '';
+    $serverHost = ($rawHost !== '' && !filter_var($rawHost, FILTER_VALIDATE_IP)) ? $rawHost : 'localhost';
+    list($ok, $msg) = smtpCommand($socket, "EHLO {$serverHost}", array(250));
+    if (!$ok) {
+        fclose($socket);
+        return array('sent' => false, 'method' => 'smtp', 'error' => "SMTP EHLO error: {$msg}");
+    }
+
+    if ($enc === 'tls') {
+        list($ok, $msg) = smtpCommand($socket, 'STARTTLS', array(220));
+        if (!$ok) {
+            fclose($socket);
+            return array('sent' => false, 'method' => 'smtp', 'error' => "SMTP STARTTLS error: {$msg}");
+        }
+        $cryptoMethod = defined('STREAM_CRYPTO_METHOD_TLSv1_2_CLIENT')
+            ? STREAM_CRYPTO_METHOD_TLSv1_2_CLIENT
+            : STREAM_CRYPTO_METHOD_TLS_CLIENT;
+        if (!@stream_socket_enable_crypto($socket, true, $cryptoMethod)) {
+            fclose($socket);
+            return array('sent' => false, 'method' => 'smtp', 'error' => 'Unable to negotiate TLS encryption.');
+        }
+        list($ok, $msg) = smtpCommand($socket, "EHLO {$serverHost}", array(250));
+        if (!$ok) {
+            fclose($socket);
+            return array('sent' => false, 'method' => 'smtp', 'error' => "SMTP post-TLS EHLO error: {$msg}");
+        }
+    }
+
+    if ($user !== '') {
+        list($ok, $msg) = smtpCommand($socket, 'AUTH LOGIN', array(334));
+        if (!$ok) {
+            fclose($socket);
+            return array('sent' => false, 'method' => 'smtp', 'error' => "SMTP AUTH error: {$msg}");
+        }
+        list($ok, $msg) = smtpCommand($socket, base64_encode($user), array(334));
+        if (!$ok) {
+            fclose($socket);
+            return array('sent' => false, 'method' => 'smtp', 'error' => "SMTP username error: {$msg}");
+        }
+        list($ok, $msg) = smtpCommand($socket, base64_encode($pass), array(235));
+        if (!$ok) {
+            fclose($socket);
+            return array('sent' => false, 'method' => 'smtp', 'error' => "SMTP password error: {$msg}");
+        }
+    }
+
+    $envelopeFrom = ($user !== '' && filter_var($user, FILTER_VALIDATE_EMAIL)) ? $user : $fromEmail;
+    list($ok, $msg) = smtpCommand($socket, "MAIL FROM:<{$envelopeFrom}>", array(250));
+    if (!$ok) {
+        fclose($socket);
+        return array('sent' => false, 'method' => 'smtp', 'error' => "SMTP MAIL FROM error: {$msg}");
+    }
+
+    list($ok, $msg) = smtpCommand($socket, "RCPT TO:<{$to}>", array(250, 251));
+    if (!$ok) {
+        fclose($socket);
+        return array('sent' => false, 'method' => 'smtp', 'error' => "SMTP RCPT TO error: {$msg}");
+    }
+
+    list($ok, $msg) = smtpCommand($socket, 'DATA', array(354));
+    if (!$ok) {
+        fclose($socket);
+        return array('sent' => false, 'method' => 'smtp', 'error' => "SMTP DATA error: {$msg}");
+    }
+
+    $encodedSubject = encodeMimeHeader($subject);
+    $encodedFrom    = encodeMimeHeader($fromName) . " <{$fromEmail}>";
+    $encodedReplyTo = encodeMimeHeader($replyToName) . " <{$replyToEmail}>";
+    $dataPayload    = "Date: " . date('r') . "\r\n"
+                    . "To: <{$to}>\r\n"
+                    . "From: {$encodedFrom}\r\n"
+                    . "Reply-To: {$encodedReplyTo}\r\n"
+                    . "Subject: {$encodedSubject}\r\n"
+                    . $rawHeaders . "\r\n"
+                    . $body;
+
+    // Normalize line endings and dot-stuff lines starting with a period
+    $dataPayload = str_replace(array("\r\n", "\r"), "\n", $dataPayload);
+    $dataPayload = str_replace("\n.", "\n..", $dataPayload);
+    $dataPayload = str_replace("\n", "\r\n", $dataPayload);
+
+    fwrite($socket, $dataPayload . "\r\n.\r\n");
+    list($ok, $msg) = smtpExpect($socket, array(250));
+    smtpCommand($socket, 'QUIT', array(221, 250));
+    fclose($socket);
+
+    if (!$ok) {
+        return array('sent' => false, 'method' => 'smtp', 'error' => "SMTP message rejection: {$msg}");
+    }
+    return array('sent' => true, 'method' => 'smtp', 'error' => '');
+}
+
+/**
+ * Send inquiry email via configured SMTP or PHP built-in mail().
+ */
+function dispatchInquiryEmail($smtpConfig, $to, $fromEmail, $fromName, $replyToEmail, $replyToName, $subject, $plainBody, $htmlBody) {
+    $boundary = '==Scientia_' . md5(uniqid((string) mt_rand(), true));
+    $mimeHeaders = "MIME-Version: 1.0\r\n"
+                 . "X-Mailer: PHP/" . phpversion() . "\r\n"
+                 . "Content-Type: multipart/alternative; boundary=\"{$boundary}\"\r\n";
+
+    $multipartBody = "--{$boundary}\r\n"
+                   . "Content-Type: text/plain; charset=UTF-8\r\n"
+                   . "Content-Transfer-Encoding: 8bit\r\n\r\n"
+                   . $plainBody . "\r\n\r\n"
+                   . "--{$boundary}\r\n"
+                   . "Content-Type: text/html; charset=UTF-8\r\n"
+                   . "Content-Transfer-Encoding: 8bit\r\n\r\n"
+                   . $htmlBody . "\r\n\r\n"
+                   . "--{$boundary}--\r\n";
+
+    if (!empty($smtpConfig['enabled'])) {
+        return sendViaSmtp($smtpConfig, $to, $fromEmail, $fromName, $replyToEmail, $replyToName, $subject, $mimeHeaders, $multipartBody);
+    }
+
+    $encodedSubject = encodeMimeHeader($subject);
+    $mailHeaders = "From: " . encodeMimeHeader($fromName) . " <{$fromEmail}>\r\n"
+                 . "Reply-To: " . encodeMimeHeader($replyToName) . " <{$replyToEmail}>\r\n"
+                 . $mimeHeaders;
+
+    $isWindows = (strtoupper(substr(PHP_OS, 0, 3)) === 'WIN');
+    $sent = $isWindows
+        ? @mail($to, $encodedSubject, $multipartBody, $mailHeaders)
+        : @mail($to, $encodedSubject, $multipartBody, $mailHeaders, "-f{$fromEmail}");
+
+    if (!$isWindows && !$sent) {
+        $sent = @mail($to, $encodedSubject, $multipartBody, $mailHeaders);
+    }
+
+    return array(
+        'sent'   => (bool) $sent,
+        'method' => 'mail',
+        'error'  => $sent ? '' : 'PHP mail() returned false (verify server sendmail/SMTP configuration).'
+    );
 }
 
 /**
@@ -90,6 +315,18 @@ if ($requestMethod !== 'POST') {
     }
     header('Location: index.html');
     exit;
+}
+
+// Parse JSON request body if sent with Content-Type: application/json (mirrors Express bodyParser.json())
+$contentType = isset($_SERVER['CONTENT_TYPE']) ? strtolower($_SERVER['CONTENT_TYPE']) : '';
+if (strpos($contentType, 'application/json') !== false) {
+    $rawBody = @file_get_contents('php://input');
+    if ($rawBody !== false && $rawBody !== '') {
+        $decodedJson = json_decode($rawBody, true);
+        if (is_array($decodedJson)) {
+            $_POST = array_merge($_POST, $decodedJson);
+        }
+    }
 }
 
 // Determine source form ('hero' or 'contact')
@@ -147,7 +384,7 @@ if (!$isValidFormType) {
     $errors['form_type'] = 'Invalid inquiry form type';
 }
 
-// 1. Name validation (required, 2..60 chars, allowed characters)
+// 1. Name validation (required, 2..60 chars, allowed characters, at least 2 letters)
 $nameLen = strLength($name);
 if ($name === '') {
     $errors['name'] = 'Your name is required';
@@ -157,15 +394,17 @@ if ($name === '') {
     $errors['name'] = 'Name cannot exceed 60 characters';
 } elseif (!preg_match("/^[a-zA-Z\s.'-]+$/", $name)) {
     $errors['name'] = 'Name can only contain letters, spaces, and hyphens';
+} elseif (!preg_match('/[a-zA-Z].*[a-zA-Z]/', $name)) {
+    $errors['name'] = 'Name must contain at least 2 letters';
 }
 
-// 2. Email validation (required, max 100 chars, valid format)
+// 2. Email validation (required, max 100 chars, valid format, no consecutive dots)
 $emailLen = strLength($email);
 if ($email === '') {
     $errors['email'] = 'Work email is required';
 } elseif ($emailLen > 100) {
     $errors['email'] = 'Email cannot exceed 100 characters';
-} elseif (!filter_var($email, FILTER_VALIDATE_EMAIL) || !preg_match('/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/', $email)) {
+} elseif (strpos($email, '..') !== false || !filter_var($email, FILTER_VALIDATE_EMAIL) || !preg_match('/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/', $email)) {
     $errors['email'] = 'Please enter a valid work email (e.g. name@company.com)';
 }
 
@@ -211,7 +450,68 @@ if (!empty($errors)) {
     exit;
 }
 
-// Persist inquiry locally in protected log folder (so inquiries are never lost even if SMTP isn't configured)
+// Strip CR/LF to prevent email header injection
+$safeName    = sanitizeHeaderValue($name);
+$safeEmail   = sanitizeHeaderValue($email);
+$submittedAt = date('Y-m-d H:i:s T');
+$referrerUrl = isset($_SERVER['HTTP_REFERER']) ? sanitizeHeaderValue($_SERVER['HTTP_REFERER']) : 'Direct';
+$clientIp    = isset($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : 'unknown';
+
+// Build Plain Text & HTML Email Content
+$emailSubject = "[Scientia India Website] New Inquiry: {$topicDisplay} from {$safeName}";
+$plainBody    = "New Inquiry Form Submission via Scientia India website:\r\n\r\n"
+              . "Name        : {$safeName}\r\n"
+              . "Work Email  : {$safeEmail}\r\n"
+              . "Phone       : " . ($phone !== '' ? $phone : 'Not provided') . "\r\n"
+              . "Topic       : {$topicDisplay}\r\n"
+              . "Page URL    : {$referrerUrl}\r\n"
+              . "Submitted   : {$submittedAt}\r\n\r\n"
+              . "Project Details:\r\n"
+              . ($message !== '' ? $message : 'No additional project details provided.') . "\r\n";
+
+$htmlMessage = $message !== ''
+    ? nl2br(e($message))
+    : '<span style="color:#64748b;font-style:italic;">No additional project details provided.</span>';
+$htmlPhone = $phone !== ''
+    ? e($phone)
+    : '<span style="color:#64748b;">Not provided</span>';
+
+$htmlBody = '<!DOCTYPE html><html><body style="margin:0;padding:24px;background:#f8fafc;font-family:Arial,Helvetica,sans-serif;color:#1e293b;">'
+          . '<div style="display: inline-block;max-width:600px;margin:0 auto;background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;">'
+          . '<div style="background:#00448C;padding:20px 24px;color:#ffffff;">'
+          . '<div style="font-size:12px;text-transform:uppercase;letter-spacing:1px;color:#F0A400;font-weight:bold;">Scientia India Website</div>'
+          . '<h2 style="margin:6px 0 0;font-size:18px;">New Inquiry Form Submission</h2>'
+          . '</div>'
+          . '<div style="padding:24px;">'
+          . '<table style="width:100%;border-collapse:collapse;font-size:14px;">'
+          . '<tr><td style="padding:8px 0;color:#64748b;width:130px;vertical-align:top;"><strong>Name</strong></td><td style="padding:8px 0;color:#0f172a;">' . e($safeName) . '</td></tr>'
+          . '<tr><td style="padding:8px 0;color:#64748b;vertical-align:top;"><strong>Work Email</strong></td><td style="padding:8px 0;"><a href="mailto:' . e($safeEmail) . '" style="color:#00448C;">' . e($safeEmail) . '</a></td></tr>'
+          . '<tr><td style="padding:8px 0;color:#64748b;vertical-align:top;"><strong>Phone</strong></td><td style="padding:8px 0;color:#0f172a;">' . $htmlPhone . '</td></tr>'
+          . '<tr><td style="padding:8px 0;color:#64748b;vertical-align:top;"><strong>Inquiry Topic</strong></td><td style="padding:8px 0;color:#0f172a;">' . e($topicDisplay) . '</td></tr>'
+          . '<tr><td style="padding:8px 0;color:#64748b;vertical-align:top;"><strong>Submitted</strong></td><td style="padding:8px 0;color:#0f172a;">' . e($submittedAt) . '</td></tr>'
+          . '<tr><td style="padding:8px 0;color:#64748b;vertical-align:top;"><strong>Page URL</strong></td><td style="padding:8px 0;color:#0f172a;">' . e($referrerUrl) . '</td></tr>'
+          . '</table>'
+          . '<div style="margin-top:16px;padding:14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;">'
+          . '<div style="font-size:12px;font-weight:bold;text-transform:uppercase;color:#64748b;margin-bottom:6px;">Project Details</div>'
+          . '<div style="font-size:14px;line-height:1.6;color:#0f172a;">' . $htmlMessage . '</div>'
+          . '</div>'
+          . '</div>'
+          . '</div>'
+          . '</body></html>';
+
+$mailResult = dispatchInquiryEmail(
+    $smtpConfig,
+    $recipientEmail,
+    $fromEmail,
+    $siteTitle,
+    $safeEmail,
+    $safeName,
+    $emailSubject,
+    $plainBody,
+    $htmlBody
+);
+
+// Persist inquiry locally in protected log folder (so inquiries are never lost even if SMTP/mail isn't available)
 $storageDir = __DIR__ . DIRECTORY_SEPARATOR . 'inquiries';
 if (!is_dir($storageDir)) {
     @mkdir($storageDir, 0750, true);
@@ -222,41 +522,34 @@ if (!file_exists($htaccessPath)) {
 }
 
 $record = array(
-    'submitted_at' => date('c'),
-    'form_type'    => $formType,
-    'name'         => $name,
-    'email'        => $email,
-    'phone'        => $phone,
-    'topic'        => $topicDisplay,
-    'message'      => $message,
-    'ip'           => isset($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : 'unknown'
+    'submitted_at'    => date('c'),
+    'form_type'       => $formType,
+    'name'            => $name,
+    'email'           => $email,
+    'phone'           => $phone,
+    'topic'           => $topicDisplay,
+    'message'         => $message,
+    'email_recipient' => $recipientEmail,
+    'email_sent'      => $mailResult['sent'],
+    'email_method'    => $mailResult['method'],
+    'email_error'     => $mailResult['error'],
+    'ip'              => $clientIp
 );
 
 $logFile = $storageDir . DIRECTORY_SEPARATOR . 'inquiries.jsonl';
 @file_put_contents($logFile, json_encode($record) . "\n", FILE_APPEND | LOCK_EX);
 
-// Strip CR/LF to prevent email header injection
-$safeName  = str_replace(array("\r", "\n"), '', $name);
-$safeEmail = str_replace(array("\r", "\n"), '', $email);
-
-// Attempt email dispatch via PHP mail()
-$emailSubject = "[Scientia India Website] New Inquiry: {$topicDisplay} from {$safeName}";
-$emailBody    = "New inquiry submitted via Scientia India website:\n\n"
-              . "Form Source : " . ($formType === 'hero' ? 'Hero Inquiry Form' : 'Contact Section Form') . "\n"
-              . "Name        : {$safeName}\n"
-              . "Work Email  : {$safeEmail}\n"
-              . "Phone       : " . ($phone !== '' ? $phone : 'Not provided') . "\n"
-              . "Topic       : {$topicDisplay}\n"
-              . "Submitted   : " . date('Y-m-d H:i:s T') . "\n\n"
-              . "Project Details:\n"
-              . ($message !== '' ? $message : 'No additional project details provided.') . "\n";
-
-$headers = "From: Scientia India <noreply@scientiaindia.com>\r\n"
-         . "Reply-To: {$safeName} <{$safeEmail}>\r\n"
-         . "X-Mailer: PHP/" . phpversion() . "\r\n"
-         . "Content-Type: text/plain; charset=UTF-8\r\n";
-
-@mail($recipientEmail, $emailSubject, $emailBody, $headers);
+// If SMTP is explicitly configured and fails, report a clear delivery error
+if (!empty($smtpConfig['enabled']) && !$mailResult['sent']) {
+    if (isAjaxRequest()) {
+        sendJsonResponse(500, array(
+            'success' => false,
+            'message' => 'Your inquiry was saved, but we could not send the email notification right now. Please try again or email hanees@scientiaindia.com directly.'
+        ));
+    }
+    renderHtmlResponse(false, $formType, $name, array('email_delivery' => 'Unable to send email notification right now. Please contact hanees@scientiaindia.com directly.'));
+    exit;
+}
 
 // Return success response (raw $name in JSON since client renders via textContent)
 if (isAjaxRequest()) {

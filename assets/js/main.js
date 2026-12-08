@@ -73,9 +73,24 @@
     return BASE_INPUT_CLASS + ' border-slate-200 text-brand-charcoal placeholder-slate-400 focus:ring-2 focus:ring-[#00448C] focus:border-transparent bg-slate-50/50 focus:bg-white';
   }
 
+  function validatePhoneValue(trimmed, isRequired) {
+    if (!trimmed) {
+      return isRequired ? 'Phone / WhatsApp number is required' : '';
+    }
+    if (trimmed.length > 18) {
+      return 'Phone number cannot exceed 18 characters';
+    }
+    var digitsOnly = trimmed.replace(/[^0-9]/g, '');
+    if (digitsOnly.length < 10) return 'Phone number must contain at least 10 digits';
+    if (digitsOnly.length > 15) return 'Phone number cannot exceed 15 digits';
+    if (!/^[+]?(?:[\s\-().\/]*[0-9]){10,15}[\s\-().\/]*$/.test(trimmed)) {
+      return 'Please enter a valid phone number format';
+    }
+    return '';
+  }
+
   function validateField(formType, fieldName, value) {
     var trimmed = (value || '').trim();
-    var digitsOnly;
 
     switch (fieldName) {
       case 'name':
@@ -83,33 +98,23 @@
         if (trimmed.length < 2) return 'Name must be at least 2 characters';
         if (trimmed.length > 60) return 'Name cannot exceed 60 characters';
         if (!/^[a-zA-Z\s.'-]+$/.test(trimmed)) return 'Name can only contain letters, spaces, and hyphens';
+        if (!/[a-zA-Z].*[a-zA-Z]/.test(trimmed)) return 'Name must contain at least 2 letters';
         return '';
 
       case 'email':
         if (!trimmed) return 'Work email is required';
         if (trimmed.length > 100) return 'Email cannot exceed 100 characters';
-        if (!/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(trimmed)) {
+        if (trimmed.indexOf('..') !== -1 || !/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(trimmed)) {
           return 'Please enter a valid work email (e.g. name@company.com)';
         }
         return '';
 
       case 'phone':
-        if (formType === 'hero') {
-          digitsOnly = trimmed.replace(/[^0-9]/g, '');
-          if (!trimmed) return 'Phone / WhatsApp number is required';
-          if (digitsOnly.length < 10) return 'Phone number must contain at least 10 digits';
-          if (digitsOnly.length > 15) return 'Phone number cannot exceed 15 digits';
-          if (!/^[+]?[(]?[0-9]{1,4}[)]?[-\s./0-9]{7,15}$/.test(trimmed)) {
-            return 'Please enter a valid phone number format';
-          }
-        } else if (trimmed) {
-          digitsOnly = trimmed.replace(/[^0-9]/g, '');
-          if (digitsOnly.length < 10) return 'Phone number must contain at least 10 digits';
-          if (digitsOnly.length > 15) return 'Phone number cannot exceed 15 digits';
-          if (!/^[+]?[(]?[0-9]{1,4}[)]?[-\s./0-9]{7,15}$/.test(trimmed)) {
-            return 'Please enter a valid phone number format';
-          }
-        }
+        return validatePhoneValue(trimmed, formType === 'hero');
+
+      case 'interest':
+      case 'product':
+        if (!trimmed) return 'Please select a valid inquiry topic';
         return '';
 
       case 'message':
@@ -148,7 +153,8 @@
     var loadingBtnText = formType === 'hero' ? 'Validating & Preparing Consultation...' : 'Validating & Sending...';
 
     var touched = {};
-    var fieldNames = ['name', 'email', 'phone', 'message'];
+    var topicFieldName = formType === 'hero' ? 'interest' : 'product';
+    var fieldNames = ['name', 'email', 'phone', topicFieldName, 'message'];
 
     function updateCounter(fieldEl) {
       if (!fieldEl || fieldEl.name !== 'message') return;
@@ -242,6 +248,9 @@
         applyFieldState(fieldName, validateField(formType, fieldName, input.value));
       });
     });
+
+    var initialMsgInput = form.querySelector('[name="message"]');
+    if (initialMsgInput) updateCounter(initialMsgInput);
 
     function setLoading(isLoading) {
       if (!submitBtn) return;
@@ -339,7 +348,7 @@
         .catch(function () {
           setLoading(false);
           if (serverErrorBox) {
-            serverErrorBox.textContent = 'Connection error while submitting form. Please ensure PHP server is running or contact mail@scientiaindia.com.';
+            serverErrorBox.textContent = 'Connection error while submitting form. Please ensure PHP server is running or contact support@scientiaindia.com.';
             serverErrorBox.classList.remove('hidden');
           }
         });

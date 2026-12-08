@@ -15,7 +15,7 @@ Static HTML and PHP web platform for **Scientia Innovation Private Limited** (`s
 - `products.html` — Detailed showcase of **ParentEye** (`https://parenteye.in`) and **Shree Khata** (`https://shreekhata.in/`)
 - `work.html` — Deployed platforms and impact showcase
 - `contact.html` — Direct contact form and Bangalore/Cochin facility details
-- `submit-inquiry.php` — PHP 5.6+/7/8 server-side validation, protected inquiry logging (`inquiries/inquiries.jsonl`), and email dispatch (`mail@scientiaindia.com`) supporting both AJAX JSON responses and direct HTML POST submissions
+- `submit-inquiry.php` — PHP 5.6+/7/8 server-side validation, protected inquiry logging (`inquiries/inquiries.jsonl`), and email dispatch (`support@scientiaindia.com`) supporting both AJAX JSON responses and direct HTML POST submissions
 - `assets/css/style.css` — Precompiled production stylesheet
 - `assets/js/main.js` — Mobile drawer, scroll header, real-time input validation, and progressive AJAX form submission
 - `images/logo.png`, `images/icon.png` — Official Scientia brand logo and favicon
